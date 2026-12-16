@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">{{ term.name }}</h1>
+    <p style="color: var(--font-secondary); margin-bottom: 24px;">
+        {{ term.pages | length }} post(s)
+    </p>
+
+    {% if term.pages %}
+    <ul class="archive-list">
+        {% for page in term.pages %}
+        <li class="archive-item">
+            <a href="{{ page.permalink }}">{{ page.title }}</a>
+            <span class="archive-item-date">{{ page.date | date(format="%Y-%m-%d") }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}

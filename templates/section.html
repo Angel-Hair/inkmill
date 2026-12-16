@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    {% if paginator %}
+        <h1 class="section-title">{{ section.title }}</h1>
+        <ul class="post-list">
+            {% for page in paginator.pages %}
+            <li class="post-item">
+                <div class="post-date">{{ page.date | date(format="%B %d, %Y") }}</div>
+                <div class="post-title">
+                    <a href="{{ page.permalink }}">{{ page.title }}</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <nav class="pagination">
+            {% if paginator.previous %}
+                <a href="{{ paginator.previous }}">&laquo; Previous</a>
+            {% endif %}
+            <span>{{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+            {% if paginator.next %}
+                <a href="{{ paginator.next }}">Next &raquo;</a>
+            {% endif %}
+        </nav>
+    {% else %}
+        {# Category/Tag listing (taxonomy_list) #}
+        {% if taxonomy %}
+            <h1 class="section-title">{{ taxonomy.name }}</h1>
+            <div class="tag-cloud-tags">
+                {% for term in terms %}
+                    <a href="{{ term.permalink }}">{{ term.name }} <small>({{ term.pages | length }})</small></a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <h1 class="section-title">{{ section.title }}</h1>
+            {{ section.content | safe }}
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

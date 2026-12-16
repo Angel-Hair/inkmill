@@ -1,0 +1,18 @@
+{# Mermaid diagram shortcode — inline text-to-diagram
+   Usage:
+     {% mermaid() %}
+     {% mermaid(width="500px", height="400px") %}
+     graph TD
+         A[Start] --> B[End]
+     {% end %}
+   width  default: 75%;  height  default: auto (content-determined)
+   Supports all Mermaid diagram types: flowchart, sequence, class, ER,
+   state, Gantt, pie, mindmap, timeline, C4, git graph, etc.
+   Theme auto-follows site light/dark via JS initialization. #}
+
+{%- set chart_width = width | default(value="75%") -%}
+{%- set chart_height = height | default(value="") -%}
+
+<pre class="mermaid" style="width:{{ chart_width }};{% if chart_height %} height:{{ chart_height }};{% endif %}">
+{{ body }}
+</pre>

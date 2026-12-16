@@ -1,0 +1,91 @@
+// Chic-inspired color variables for inkmill Zola theme
+// Based on hexo-theme-Chic variable.styl
+
+// ── Light Theme ──────────────────────────────────
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+    --bg-color: #fbfbfb;
+    --font-color: #161209;
+    --font-secondary: #a9a9b3;
+    --navbar-active: #161209;
+    --link-color: #161209;
+    --link-hover: #8b6914;
+    --post-link: #8b6914;
+    --post-link-hover: #a67c20;
+    --pagination-link: #8b6914;
+    --pagination-active: #000;
+    --border-color: #e8e8e8;
+    --code-font: #c7254e;
+    --code-bg: #f8f5ec;
+    --blockquote-border: #8b6914;
+    --blockquote-bg: #f7f2e3;
+    --blockquote-color: rgba(92,58,30,0.8);
+    --table-bg: #f5f0e3;
+    --selection-bg: #2d96bd;
+    --selection-color: #fff;
+    --avatar-shadow: rgba(0, 0, 0, .05);
+
+    // ── Admonition (light) ───────────────────────
+    --admonition-info-border: #b8a080;
+    --admonition-info-bg: #f5efe6;
+    --admonition-info-text: #6b5640;
+    --admonition-tip-border: #5d7e9f;
+    --admonition-tip-bg: #e6edf4;
+    --admonition-caution-border: #b8923a;
+    --admonition-caution-bg: #f9f2e0;
+    --admonition-warning-border: #c46a54;
+    --admonition-warning-bg: #f9e9e4;
+
+    // ── Card (light / parchment) ──────────────────
+    --card-bg: #faf6f0;
+    --card-border: #d4c5a9;
+    --card-text: #5c3a1e;
+    --card-subtitle: #8b7355;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --card-highlight: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+// ── Dark Theme ───────────────────────────────────
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #292a2d;
+    --font-color: #a9a9b3;
+    --font-secondary: #87878d;
+    --navbar-active: #fff;
+    --link-color: #a9a9b3;
+    --link-hover: #d4c5a9;
+    --post-link: #d4c5a9;
+    --post-link-hover: #f0e8d5;
+    --pagination-link: #a9a9b3;
+    --pagination-active: #fff;
+    --border-color: #909196;
+    --code-font: #fffe28;
+    --code-bg: #35353b;
+    --blockquote-border: #d4c5a9;
+    --blockquote-bg: #2f2b26;
+    --blockquote-color: #d4c5a9;
+    --table-bg: #2f2b26;
+    --selection-bg: #a9a9b3;
+    --selection-color: #292a2d;
+    --avatar-shadow: rgba(255, 255, 255, .12);
+
+    // ── Admonition (dark) ────────────────────────
+    --admonition-info-border: #a09070;
+    --admonition-info-bg: rgba(160, 144, 112, 0.12);
+    --admonition-info-text: #beb095;
+    --admonition-tip-border: #779ab8;
+    --admonition-tip-bg: rgba(93, 126, 159, 0.15);
+    --admonition-caution-border: #c5a34a;
+    --admonition-caution-bg: rgba(184, 146, 58, 0.15);
+    --admonition-warning-border: #d68672;
+    --admonition-warning-bg: rgba(196, 106, 84, 0.15);
+
+    // ── Card (dark / parchment) ───────────────────
+    --card-bg: color-mix(in srgb, var(--bg-color) 82%, #6b5030 18%);
+    --card-border: #5c4a2e;
+    --card-text: #d4c5a9;
+    --card-subtitle: #a89880;
+    --card-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    --card-highlight: inset 0 1px 0 rgba(255,255,255,0.04);
+}

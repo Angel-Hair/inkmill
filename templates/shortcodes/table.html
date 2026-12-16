@@ -1,0 +1,60 @@
+{# CSV / TOML table shortcode for inkmill Zola theme
+   Usage:
+     {{ table(src="data.csv") }}
+     {{ table(src="data.toml") }}
+
+   CSV: first row = headers, subsequent rows = data
+   TOML: requires `headers` and `rows` keys; optional `caption` key #}
+
+{%- if not src %}
+  {{ throw(message="table shortcode requires a 'src' parameter (CSV or TOML file path)") }}
+{%- endif %}
+
+{# Resolve path: absolute (contains /) or colocated assets/ subdirectory #}
+{%- if src is containing("/") %}
+  {%- set data_path = src %}
+{%- else %}
+  {%- set data_path = "assets/" ~ src %}
+{%- endif %}
+
+{%- set full_path = page.colocated_path ~ data_path %}
+
+{# Load based on extension #}
+{%- if src is ending_with(".csv") %}
+  {%- set data = load_data(path=full_path, format="csv") %}
+  {%- set headers = data.headers %}
+  {%- set rows = data.records %}
+  {%- set caption = "" %}
+{%- elif src is ending_with(".toml") %}
+  {%- set data = load_data(path=full_path, format="toml") %}
+  {%- if not data.headers or not data.rows %}
+    {{ throw(message="TOML table requires 'headers' and 'rows' keys") }}
+  {%- endif %}
+  {%- set headers = data.headers %}
+  {%- set rows = data.rows %}
+  {%- set caption = data.caption | default(value="") %}
+{%- else %}
+  {{ throw(message="table shortcode only supports .csv and .toml files") }}
+{%- endif %}
+
+<div class="table-wrapper">
+  <table>
+    {%- if caption %}<caption>{{ caption }}</caption>{%- endif %}
+    <thead>
+      <tr>
+        {%- for h in headers %}
+        <th>{{ h }}</th>
+        {%- endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {%- for row in rows %}
+      <tr>
+        {%- for cell in row %}
+        <td>{{ cell }}</td>
+        {%- endfor %}
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,59 @@
+<header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="header-logo"><a href="/">{{ config.title }}</a></div>
+            <div class="menu">
+                {% for item in config.extra.nav_items %}
+                    {% set item_url = item.url | trim_end_matches(pat="/") %}
+                    {% set current = current_path | default(value="") | trim_end_matches(pat="/") %}
+                    <a class="menu-item {% if current is starting_with(item_url) %}active{% endif %}" href="{{ item.url }}">{{ item.name }}</a>
+                {% endfor %}
+                <button class="search-toggle" id="search-toggle" aria-label="Search" title="Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                    ☀
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="navbar-header">
+            <div>
+                <a href="/">{{ config.title }}</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+                <button class="search-toggle" id="search-toggle-mobile" aria-label="Search" title="Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <div class="menu-toggle" onclick="mobileBtn()">☰ Menu</div>
+            </div>
+        </div>
+        <div class="menu" id="mobile-menu">
+            {% for item in config.extra.nav_items %}
+                <a class="menu-item" href="{{ item.url }}">{{ item.name }}</a>
+            {% endfor %}
+        </div>
+    </nav>
+</header>
+
+<script>
+    function mobileBtn() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active");
+            mobileMenu.classList.remove("active");
+        } else {
+            toggleMenu.classList.add("active");
+            mobileMenu.classList.add("active");
+        }
+    }
+</script>

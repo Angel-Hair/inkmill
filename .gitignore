@@ -1,0 +1,14 @@
+# Zola build output
+/public/
+
+# Giallo auto-generated theme files (Zola generates them on build)
+/static/giallo-light.css
+/static/giallo-dark.css
+
+# Local tooling / private assistant instructions
+.tmp/
+.agents/
+
+# OS junk
+.DS_Store
+Thumbs.db

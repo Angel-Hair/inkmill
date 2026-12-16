@@ -1,0 +1,1383 @@
+@use "variables";
+
+// ═══════════════════════════════════════════════════
+//  inkmill Zola theme — aligned to Chic
+// ═══════════════════════════════════════════════════
+
+// ── Reset & Base ─────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    &::-webkit-scrollbar { width: 8px; height: 8px; }
+    &::-webkit-scrollbar-thumb {
+        height: 40px;
+        background-color: var(--border-color);
+        border-radius: 16px;
+        &:hover { background-color: var(--font-secondary); }
+    }
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+        "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-weight: normal;
+    line-height: 2;
+    color: var(--font-color);
+    background-color: var(--bg-color);
+    transition: color .2s ease, background-color .2s ease;
+    font-size: 1rem;
+    overflow-y: auto;
+}
+
+::selection {
+    background: var(--selection-bg);
+    color: var(--selection-color);
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color .2s ease;
+    cursor: pointer;
+    &:hover { color: var(--link-hover); }
+}
+
+// ── Wrapper ──────────────────────────────────────
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+// ── Navbar (Chic-style) ──────────────────────────
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-color);
+    height: 4rem;
+    line-height: 4rem;
+    width: 100%;
+    user-select: none;
+
+    .container {
+        width: auto;
+        max-width: 1200px;
+        text-align: center;
+        margin: 0 auto;
+        padding: 0 1.2em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-logo a {
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: .02em;
+        color: var(--font-color);
+        transition: color .2s ease;
+        &:hover { color: var(--link-hover); }
+    }
+
+    .menu {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+
+        .menu-item {
+            padding: 0 10px;
+            font-size: .92rem;
+            color: var(--font-secondary);
+            &:hover { color: var(--navbar-active); }
+            &.active {
+                font-weight: 600;
+                color: var(--navbar-active);
+            }
+        }
+    }
+}
+
+// ── Theme Toggle ─────────────────────────────────
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--font-secondary);
+    font-size: .9rem;
+    margin-left: 3px;
+    transition: all .2s ease;
+    &:hover { color: var(--font-color); border-color: var(--font-color); }
+}
+
+// ── Search Toggle ────────────────────────────────
+.search-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--font-secondary);
+    margin-left: 20px;
+    transition: all .2s ease;
+    &:hover { color: var(--font-color); border-color: var(--font-color); }
+}
+
+// ── Mobile Nav ───────────────────────────────────
+.navbar-mobile { display: none; }
+.menu-toggle { display: none; }
+
+@media (max-width: 640px) {
+    .navbar { display: none; }
+    .navbar-mobile {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--bg-color);
+        display: block;
+        padding: 12px 1em;
+        .navbar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            a { color: var(--font-color); font-weight: 600; }
+        }
+        .menu-toggle {
+            display: block; cursor: pointer;
+            font-size: .95rem; color: var(--font-secondary); user-select: none;
+        }
+        .menu {
+            display: none; flex-direction: column; gap: 8px; padding-top: 12px;
+            &.active { display: flex; }
+            .menu-item { color: var(--font-secondary); font-size: .95rem; }
+        }
+    }
+}
+
+// ── Main ─────────────────────────────────────────
+.main {
+    flex: 1;
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1em;
+    }
+}
+
+// ── Footer (Chic-style) ──────────────────────────
+.footer {
+    height: 4rem;
+    width: 100%;
+    text-align: center;
+    line-height: 4rem;
+    font-size: .85rem;
+    color: var(--font-secondary);
+    border-top: 1px solid var(--border-color);
+    a {
+        color: var(--post-link);
+        &:hover { color: var(--post-link-hover); }
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  HOME — Chic profile intro
+// ═══════════════════════════════════════════════════
+.intro {
+    text-align: center;
+    padding-top: 20vh;
+    margin-bottom: 2rem;
+
+    .avatar {
+        padding: 10px;
+        img {
+            width: 128px;
+            height: auto;
+            display: inline-block;
+            border-radius: 100%;
+            box-shadow: 0 0 0 .36em var(--avatar-shadow);
+            margin: 0 auto;
+            transition: all .4s ease;
+            cursor: pointer;
+            &:hover {
+                transform: translateY(-.75em);
+            }
+        }
+    }
+
+    .nickname {
+        font-size: 2em;
+        font-weight: normal;
+        margin: .2rem 0 0;
+        color: var(--font-color);
+    }
+
+    .description {
+        color: var(--font-secondary);
+        margin-bottom: .5rem;
+        p { margin: 0; }
+    }
+
+    .links {
+        .link-item {
+            padding: 0 4px;
+            color: var(--font-secondary);
+            transition: color .2s ease;
+            svg {
+                width: 1.8em;
+                height: 1.8em;
+                vertical-align: middle;
+                fill: currentColor;
+            }
+            &:hover {
+                color: var(--link-hover);
+                background: transparent;
+            }
+        }
+    }
+}
+
+// ── Home / Post List ─────────────────────────────
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--font-color);
+    padding-top: 2rem;
+}
+
+.recent-title {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin: calc(2.5rem + 14vh) 0 1rem;
+    color: var(--font-color);
+}
+
+.post-list {
+    list-style: none;
+    .post-item {
+        padding: 12px 0;
+        border-bottom: 1px dashed var(--border-color);
+        .post-date {
+            font-size: .85rem;
+            color: var(--font-secondary);
+        }
+        .post-title {
+            font-size: 1.1rem;
+            a {
+                color: var(--font-color);
+                &:hover { color: var(--post-link-hover); }
+            }
+        }
+    }
+}
+
+// ── Archive (Chic-style, year-grouped posts) ─────
+.post-wrap.archive {
+    padding-top: 2rem;
+
+    h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--font-color);
+    }
+
+    .archive-item {
+        margin-left: 2rem;
+        margin-bottom: 2px;
+        line-height: 1.5;
+    }
+
+    .archive-item-link {
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 70%;
+        &:hover { color: var(--post-link-hover); }
+    }
+
+    .archive-item-date {
+        float: right;
+        font-size: .85rem;
+        color: var(--font-secondary);
+        white-space: nowrap;
+    }
+}
+
+// ── Archive list (Posts/Categories pages) ────────
+.archive-list {
+    list-style: none;
+    padding: 0;
+    .archive-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-left: 1rem;
+        padding: 4px 0;
+        a {
+            display: inline-block;
+            text-decoration: none;
+            overflow: hidden;
+            white-space: nowrap;
+            color: var(--font-color);
+            &:hover { color: var(--post-link-hover); }
+        }
+        .archive-item-date {
+            font-size: .85rem;
+            color: var(--font-secondary);
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  SINGLE POST
+// ═══════════════════════════════════════════════════
+.post-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding-top: 2rem;
+
+    .post-header {
+        margin-bottom: 1.5rem;
+        .post-title {
+            font-size: 1.6rem;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .post-meta {
+            font-size: .85rem;
+            color: var(--font-secondary);
+            margin-top: .5rem;
+            span { margin-right: 12px; }
+            a {
+                color: var(--post-link);
+                &:hover { color: var(--post-link-hover); }
+            }
+        }
+    }
+
+    // ── Post Content (Chic-aligned) ──────────────
+    .post-content {
+        padding-top: 1rem;
+        line-height: 1.75;
+
+        h1, h2, h3, h4, h5, h6 {
+            padding-top: .8em;
+            padding-bottom: .3em;
+            font-weight: 400;
+        }
+        h1 { font-size: 1.75rem; }
+        h2 { font-size: 1.5rem; }
+        h3 { font-size: 1.3rem; }
+        h4 { font-size: 1.15rem; }
+
+        // Chic heading prefixes
+        h1::before { content: "# "; margin-right: 5px; color: var(--post-link); }
+        h2::before { content: "# "; margin-right: 5px; color: var(--post-link); }
+        h3::before { content: "| "; margin-right: 5px; color: var(--post-link); }
+        h4::before { content: "* "; margin-right: 5px; color: var(--post-link); }
+
+        p { margin-bottom: 0.8em; }
+
+        a {
+            color: var(--post-link);
+            &:hover { color: var(--post-link-hover); text-decoration: underline; }
+        }
+
+        ul, ol { padding-left: 2em; margin-bottom: 0.8em; }
+        li { margin-bottom: .25em; }
+
+        blockquote {
+            margin: 0.6em 0;
+            padding: 0.25em 1.2em;
+            color: var(--blockquote-color);
+            background: var(--blockquote-bg);
+            border-left: 2px solid var(--blockquote-border);
+            p { margin: 0; }
+        }
+
+        // ── Code (Chic-style) ──────────────────────
+        code {
+            padding: 3px 5px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: Consolas, Monaco, Menlo, monospace;
+            background: var(--code-bg);
+            color: var(--code-font);
+        }
+
+        pre {
+            margin: 1em 0;
+            padding: 12px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.6;
+            background: var(--code-bg);
+            // Ensure Giallo doesn't override background (0,2,1 > 0,2,0)
+            &.giallo {
+                background: var(--code-bg);
+            }
+            &::-webkit-scrollbar { width: 6px; height: 6px; }
+            &::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+            code {
+                padding: 0;
+                background: none;
+                font-size: inherit;
+                color: inherit;
+            }
+        }
+
+        // ── Tables ───────────────────────────────────
+        table {
+            max-width: 100%;
+            margin: 1rem auto;
+            border-spacing: 0;
+            border-collapse: separate;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            th, td {
+                padding: 6px 16px;
+                border-bottom: 1px solid var(--border-color);
+                border-right: 1px solid var(--border-color);
+                &:last-child { border-right: none; }
+            }
+            thead {
+                background: var(--table-bg);
+                th { border-bottom-width: 2px; }
+            }
+            tbody tr {
+                transition: background .15s ease;
+                &:hover { background: color-mix(in srgb, var(--table-bg) 40%, var(--bg-color)); }
+                &:last-child td { border-bottom: none; }
+            }
+        }
+        // ── Images (centered, zoom cursor) ──────────
+        img:not(.card-avatar-img) {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 1em auto;
+            border-radius: 2px;
+            cursor: zoom-in;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: none;
+            border-top: 1px solid var(--border-color);
+        }
+
+        // ── Footnotes (论文式引用) ─────────────────
+        sup.footnote-reference {
+            position: relative;
+            font-size: .72em;
+            margin: 0 2px;
+            a {
+                color: var(--post-link);
+                text-decoration: none;
+                &:hover { color: var(--post-link-hover); text-decoration: underline; }
+            }
+            // 悬停 tooltip：内容由 page.html 的 JS 注入 data-tooltip
+            &[data-tooltip] {
+                cursor: help;
+                &::after {
+                    content: attr(data-tooltip);
+                    position: absolute;
+                    bottom: 150%;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 100;
+                    width: max-content;
+                    max-width: min(300px, 60vw);
+                    padding: .5em .9em;
+                    border: 1px solid var(--border-color);
+                    border-radius: 6px;
+                    background: var(--bg-color);
+                    color: var(--font-color);
+                    font-size: .8rem;
+                    font-weight: 400;
+                    line-height: 1.6;
+                    text-align: left;
+                    box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: opacity .15s ease, visibility .15s ease;
+                    pointer-events: none;
+                }
+                &:hover::after,
+                &:focus-within::after {
+                    opacity: 1;
+                    visibility: visible;
+                }
+            }
+            @media (max-width: 640px) {
+                &[data-tooltip]::after {
+                    left: 0;
+                    transform: none;
+                    max-width: 70vw;
+                }
+            }
+        }
+
+        // 文末来源列表（bottom_footnotes = true 时 Zola 自动生成）
+        .footnotes {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: .9em;
+            color: var(--font-secondary);
+            ol {
+                padding-left: 1.6em;
+                margin-bottom: 0;
+            }
+            // 闪烁高亮动画（0.5s 一个周期，共 6 次 = 3 秒）
+            @keyframes footnoteTargetFlash {
+                0%, 100% { background-color: transparent; }
+                50% { background-color: color-mix(in srgb, var(--post-link) 20%, transparent); }
+            }
+            li {
+                margin-bottom: .5em;
+                > p { margin-bottom: 0; }
+                // 点击引用跳转过来时闪烁高亮 3 秒，结束后自动恢复（无边框/残留）
+                &:target {
+                    animation: footnoteTargetFlash .5s ease-in-out 6;
+                }
+            }
+            // 回链 ↩ / ↩2
+            a[href^="#fr-"] {
+                color: var(--font-secondary);
+                text-decoration: none;
+                margin-left: 4px;
+                font-size: .85em;
+                &:hover { color: var(--post-link-hover); }
+            }
+        }
+    }
+
+    // ── Post Tags ────────────────────────────────
+    .post-tags {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        font-size: .85rem;
+        color: var(--font-secondary);
+        .tag a {
+            color: var(--font-secondary);
+            margin-right: 8px;
+            &:hover { color: var(--post-link-hover); }
+        }
+    }
+
+    // ── Prev/Next Nav ────────────────────────────
+    .post-nav {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+        font-size: .9rem;
+        a {
+            color: var(--post-link);
+            &:hover { color: var(--post-link-hover); }
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  TOC — fixed right (Chic-style)
+// ═══════════════════════════════════════════════════
+.post-toc {
+    position: fixed;
+    top: calc(4rem + 2rem); // navbar height + post padding
+    right: 2em;
+    width: 15rem;
+    font-size: .85rem;
+    line-height: 1.9;
+    border-left: 1px solid var(--border-color);
+    padding-left: 1rem;
+    max-height: calc(100vh - 10rem);
+    overflow-y: auto;
+    z-index: 10;
+    background: var(--bg-color);
+
+    &::-webkit-scrollbar { width: 6px; height: 6px; }
+    &::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+    .tocbot-list {
+        overflow: auto;
+        position: relative;
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            ul { padding-left: .5rem; }
+            .toc-sublist.collapsed { display: none; }
+            li { margin-bottom: .15rem; }
+            a {
+                color: var(--font-secondary);
+                transition: color .15s ease;
+                &:hover { color: var(--post-link); }
+                &.active {
+                    color: var(--post-link);
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+    .toc-menu {
+        margin: .75rem 0 0 .5rem;
+        font-size: .7rem;
+        a {
+            display: block;
+            margin: .3rem 0;
+            color: #999;
+            cursor: pointer;
+            &:hover { color: var(--font-secondary); }
+        }
+    }
+}
+
+// Hide TOC on mobile
+@media (max-width: 1100px) {
+    .post-toc { display: none; }
+}
+
+// ═══════════════════════════════════════════════════
+//  CATEGORIES / TAGS
+// ═══════════════════════════════════════════════
+// ── Category Card Stagger Animation ─────────────
+@keyframes cardFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+// ═══════════════════════════════════════════════
+.categories-card {
+    column-count: 3;
+    column-gap: 16px;
+    padding: 1rem 0;
+}
+
+.tag-cloud-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 1rem 0;
+}
+
+.card-item {
+    flex: 1 1 280px;
+    max-width: 360px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    .categories h3 {
+        font-size: 1.1rem;
+        margin-bottom: .6rem;
+        a {
+            color: var(--font-color);
+            &:hover { color: var(--link-hover); }
+        }
+    }
+    .archive-item {
+        margin-bottom: 4px;
+        a {
+            color: var(--font-secondary);
+            &:hover { color: var(--post-link-hover); }
+        }
+    }
+}
+
+// ── Category Card (Chic-integrated) ──────────────
+.terminal-card {
+    min-width: 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-color);
+    break-inside: avoid;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: cardFadeUp 0.4s ease forwards;
+
+    .terminal-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: .6rem;
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+
+        .prompt {
+            color: var(--post-link);
+            font-family: Consolas, Monaco, monospace;
+            font-weight: normal;
+            user-select: none;
+        }
+
+        a {
+            color: var(--font-color);
+            &:hover { color: var(--link-hover); }
+        }
+
+        .count {
+            font-size: .8rem;
+            font-weight: normal;
+            color: var(--font-secondary);
+        }
+    }
+
+    .terminal-body {
+        list-style: none;
+        padding-left: .5rem;
+        font-size: .88rem;
+
+        li {
+            margin-bottom: 3px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+            a {
+                color: var(--font-secondary);
+                &:hover { color: var(--post-link-hover); }
+            }
+        }
+    }
+}
+
+// ── Stagger delay loop (up to 20 cards) ─────────
+@for $i from 1 through 20 {
+    .terminal-card:nth-child(#{$i}) {
+        animation-delay: #{0.05 * $i}s;
+    }
+}
+
+.tag-cloud-tags a {
+    color: var(--font-secondary);
+    font-size: .95rem;
+    padding: 4px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    &:hover {
+        color: var(--post-link-hover);
+        border-color: var(--post-link-hover);
+    }
+}
+
+// ── Category Columns Responsive ─────────────────
+@media (max-width: 900px) {
+    .categories-card { column-count: 2; }
+}
+@media (max-width: 600px) {
+    .categories-card { column-count: 1; }
+}
+
+// ═══════════════════════════════════════════════════
+//  PAGINATION
+// ═══════════════════════════════════════════════════
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 1.5rem 0;
+    font-size: .9rem;
+    a {
+        color: var(--pagination-link);
+        &:hover { color: var(--link-hover); }
+    }
+    .active {
+        color: var(--pagination-active);
+        font-weight: 600;
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  ABOUT PAGE
+// ═══════════════════════════════════════════════════
+.about-content {
+    font-size: 1rem;
+    line-height: 2;
+    p { margin-bottom: 1em; }
+    img { cursor: zoom-in; }
+}
+
+// ═══════════════════════════════════════════════════
+//  GISCUS
+// ═══════════════════════════════════════════════════
+.giscus-container {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+// ═══════════════════════════════════════════════════
+//  LIGHTBOX
+// ═══════════════════════════════════════════════════
+.lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, .92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+    outline: none;
+
+    .lightbox-close {
+        position: absolute;
+        top: 16px; right: 24px;
+        font-size: 2rem;
+        color: #fff;
+        cursor: pointer;
+        z-index: 1;
+        line-height: 1;
+        user-select: none;
+        &:hover { color: #ccc; }
+    }
+
+    .lightbox-image {
+        max-width: 90vw;
+        max-height: 90vh;
+        object-fit: contain;
+        transition: transform .15s ease;
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  SEARCH PANEL (overlay + terminal-card style)
+// ═══════════════════════════════════════════════════
+.search-overlay {
+    display: flex;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1000;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12vh;
+    background: rgba(0, 0, 0, .35);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .2s ease;
+
+    &.active {
+        opacity: 1;
+
+        .search-panel {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+}
+
+.search-panel {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 16px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .15);
+    transform: translateY(-12px);
+    opacity: 0;
+    transition: transform .25s ease, opacity .25s ease;
+    overflow: hidden;
+}
+
+// ── Search header (terminal-card styled input) ────
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-prompt {
+    color: var(--post-link);
+    font-family: Consolas, Monaco, monospace;
+    font-size: 1.1rem;
+    font-weight: normal;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    color: var(--font-color);
+    font-family: inherit;
+    line-height: 1.6;
+
+    &::placeholder {
+        color: var(--font-secondary);
+        opacity: .6;
+    }
+}
+
+.search-close {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border: none;
+    background: none;
+    color: var(--font-secondary);
+    font-size: 1.3rem;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: color .15s;
+
+    &:hover { color: var(--font-color); }
+}
+
+// ── Results ───────────────────────────────────────
+.search-results {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 4px 0;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 2px; }
+}
+
+.search-result-item {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+    transition: background .15s;
+
+    &:hover { background: var(--blockquote-bg); }
+
+    & + & { border-top: 1px solid var(--border-color); }
+}
+
+.search-result-title {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--font-color);
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+.search-result-snippet {
+    font-size: .82rem;
+    color: var(--font-secondary);
+    line-height: 1.6;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* 兼容旧版 WebKit 浏览器 */
+    line-clamp: 2;
+    /* 标准属性（现代浏览器逐步支持） */
+    -webkit-box-orient: vertical;
+}
+
+// ── Admonition (Info / Tip / Caution / Warning) ────
+.admonition {
+    display: flex;
+    gap: 12px;
+    margin: 0.6em 0;
+    padding: 1em 1.2em;
+    border-radius: 6px;
+    border-left: 4px solid;
+    font-size: 1rem;
+    line-height: 1.7;
+
+    .admonition-icon {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        color: inherit;
+    }
+
+    .admonition-body {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .admonition-title {
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin-bottom: 0.3em;
+    }
+
+    .admonition-content {
+        p { margin-bottom: 0.5em; }
+        p:last-child { margin-bottom: 0; }
+        code {
+            background: var(--code-bg);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: .88em;
+        }
+    }
+
+    // ── Per-type theming ─────────────────────────
+    &.admonition-info {
+        color: var(--admonition-info-text);
+        border-color: var(--admonition-info-border);
+        background: var(--admonition-info-bg);
+    }
+    &.admonition-tip {
+        color: var(--admonition-tip-border);
+        border-color: var(--admonition-tip-border);
+        background: var(--admonition-tip-bg);
+    }
+    &.admonition-caution {
+        color: var(--admonition-caution-border);
+        border-color: var(--admonition-caution-border);
+        background: var(--admonition-caution-bg);
+    }
+    &.admonition-warning {
+        color: var(--admonition-warning-border);
+        border-color: var(--admonition-warning-border);
+        background: var(--admonition-warning-bg);
+    }
+}
+
+// ── Card (Parchment / 草稿纸 style) ─────────────────
+.card {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    margin: 1.2em 0;
+    padding: 1.2em 1.4em;
+    border-radius: 8px;
+    border: 2px dashed var(--card-border);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow), var(--card-highlight);
+    align-items: flex-start;
+
+    // ── Crumple / wrinkle texture overlay (SVG feTurbulence) ──
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 0;
+        // Clip to card bounds — prevents SVG filter overflow
+        clip-path: inset(0 round 8px);
+        filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='crumple'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.1 0'/%3E%3C/filter%3E%3C/svg%3E#crumple");
+        opacity: 0.45;
+    }
+
+    // Ensure content sits above the texture overlay
+    .card-left,
+    .card-body {
+        position: relative;
+        z-index: 1;
+    }
+
+    // ── Left avatar area ─────────────────────────
+    .card-left {
+        flex-shrink: 0;
+    }
+
+    .card-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        user-select: none;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    // Image wrapper — provides the vignette overlay pseudo-element
+    .card-avatar-img-wrap {
+        position: relative;
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        overflow: hidden;
+        line-height: 0;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 55%, rgba(139,115,85,0.3) 100%);
+            border-radius: inherit;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+    }
+
+    .card-avatar-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .card-avatar-emoji {
+        background: var(--card-border);
+        font-size: 1.4rem;
+        border-radius: 8px;
+    }
+
+    // ── Text avatar — uses card accent color ──
+    .card-avatar-text {
+        border-radius: 8px;
+        background: var(--card-accent, var(--card-text));
+    }
+
+    // ── Right body area ───────────────────────────
+    .card-body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .card-title {
+        font-weight: 600;
+        font-size: 1.05rem;
+        line-height: 1.4;
+        color: var(--card-accent, var(--card-text));
+    }
+
+    .card-subtitle {
+        font-size: .85rem;
+        color: var(--card-subtitle);
+        margin-top: 2px;
+        margin-bottom: 6px;
+    }
+
+    .card-content {
+        font-size: .94rem;
+        line-height: 1.7;
+        color: var(--card-accent, var(--card-text));
+
+        p { margin-bottom: 0.5em; }
+        p:last-child { margin-bottom: 0; }
+        a {
+            color: var(--post-link);
+            &:hover { color: var(--post-link-hover); text-decoration: underline; }
+        }
+        code {
+            background: rgba(127,127,127,.15);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: .88em;
+        }
+    }
+
+}
+
+// ── ECharts ───────────────────────────────────────
+.echarts-container {
+    margin: 1.5rem auto;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .echarts-container {
+    background: var(--bg-color);
+}
+
+// ── Mermaid ───────────────────────────────────────
+.post-content pre.mermaid {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem auto;
+    overflow-x: auto;
+    font-family: inherit;
+
+    svg {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+// ── Highlight ─────────────────────────────────────
+.search-results mark {
+    background: var(--selection-bg);
+    color: var(--selection-color);
+    border-radius: 2px;
+    padding: 0 1px;
+    font-weight: 600;
+}
+
+// ── States ────────────────────────────────────────
+.search-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--font-secondary);
+    font-size: .9rem;
+}
+
+.search-hint {
+    text-align: center;
+    padding: 10px 16px;
+    font-size: .78rem;
+    color: var(--font-secondary);
+    border-top: 1px solid var(--border-color);
+
+    kbd {
+        display: inline-block;
+        padding: 1px 6px;
+        font-family: Consolas, Monaco, monospace;
+        font-size: .75rem;
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        background: var(--code-bg);
+    }
+}
+
+// ── Mobile: full-screen panel ─────────────────────
+@media (max-width: 640px) {
+    .search-overlay {
+        padding-top: 0;
+        align-items: stretch;
+    }
+
+    .search-panel {
+        max-width: none;
+        margin: 0;
+        border-radius: 0;
+        border: none;
+    }
+
+    .search-results {
+        max-height: none;
+        flex: 1;
+    }
+}
+
+// ═══════════════════════════════════════════════════
+//  STATS GRID — inline multi-stat cards
+// ═══════════════════════════════════════════════════
+.stats-grid {
+    display: grid;
+    gap: .75rem;
+    margin: .6rem 0;
+    // Column count driven by --stats-count CSS variable; fallback to auto-fit
+    grid-template-columns: repeat(var(--stats-count, auto-fit), minmax(0, 1fr));
+}
+
+.stat-card {
+    text-align: center;
+    padding: .9rem .8rem;
+    background: var(--bg-color);
+    border: 1px solid var(--stat-accent-light, var(--border-color));
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+    }
+}
+
+.stat-value {
+    font-size: clamp(0.9rem, 3vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: var(--stat-accent, var(--font-color));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stat-label {
+    font-size: clamp(0.6rem, 1.5vw, 0.85rem);
+    color: var(--stat-accent, var(--font-secondary));
+    margin-top: .35rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// ═══════════════════════════════════════════════════
+//  TIMELINE — vertical event timeline
+// ═══════════════════════════════════════════════════
+.timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 1.5rem 0;
+
+    // Vertical line
+    &::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--timeline-accent, var(--card-text));
+    }
+}
+
+.tl-item {
+    position: relative;
+    margin-bottom: 18px;
+
+    // Dot
+    &::before {
+        content: '';
+        position: absolute;
+        left: -24px;
+        top: 6px;
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: var(--timeline-accent, var(--card-text));
+        border: 2px solid var(--bg-color);
+    }
+}
+
+.tl-year {
+    font-size: .95rem;
+    color: var(--timeline-accent, var(--card-text));
+    font-weight: 600;
+    margin-right: 6px;
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    {% include "partials/head.html" %}
+</head>
+<body>
+    <div class="wrapper">
+        {% include "partials/header.html" %}
+
+        <div class="main">
+            {% block content %}{% endblock %}
+        </div>
+
+        {% include "partials/footer.html" %}
+    </div>
+
+    {% include "partials/search.html" %}
+
+    <script src="/search_index.en.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/theme.js"></script>
+</body>
+</html>

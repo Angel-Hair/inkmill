@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    {% if paginator %}
+        {# Posts list — Chic archive style, grouped by year #}
+        <div class="post-wrap archive">
+            {% set_global last_year = "" %}
+            {% for page in paginator.pages %}
+                {% set cur_year = page.date | date(format="%Y") %}
+                {% if cur_year != last_year %}
+                    {% set_global last_year = cur_year %}
+                    <h3>{{ cur_year }}</h3>
+                {% endif %}
+                <article class="archive-item">
+                    <a class="archive-item-link" href="{{ page.permalink }}">{{ page.title }}</a>
+                    <span class="archive-item-date">{{ page.date | date(format="%B %d, %Y") }}</span>
+                </article>
+            {% endfor %}
+        </div>
+
+        {# Pagination #}
+        <nav class="pagination">
+            {% if paginator.previous %}
+                <a href="{{ paginator.previous }}">&laquo; Previous</a>
+            {% endif %}
+            <span>{{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+            {% if paginator.next %}
+                <a href="{{ paginator.next }}">Next &raquo;</a>
+            {% endif %}
+        </nav>
+    {% else %}
+        {# Home — Chic-style profile intro #}
+        <div class="intro">
+            <div class="avatar">
+                <a href="/posts"><img src="{{ config.extra.avatar | default(value='/images/avatar.svg') }}" alt="avatar"></a>
+            </div>
+            <div class="nickname">{{ config.author }}</div>
+            <div class="description"><p>{{ config.description }}</p></div>
+            <div class="links">
+                {% for link in config.extra.social_links %}
+                    {% set is_external = link.url is starting_with("http") %}
+                    <a class="link-item" href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}" {% if is_external %}target="_blank" rel="noopener"{% endif %}>
+                        {% include "partials/social_icon.html" %}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% set recent_count = config.extra.home_recent_posts | default(value=5) %}
+        {% if recent_count > 0 %}
+        {% set posts = get_section(path="posts/_index.md") %}
+        {% if posts.pages | length > 0 %}
+        <h2 class="recent-title">Recent Posts</h2>
+        <ul class="post-list">
+            {% for page in posts.pages | slice(end=recent_count) %}
+            <li class="post-item">
+                <div class="post-date">{{ page.date | date(format="%Y-%m-%d") }}</div>
+                <div class="post-title">
+                    <a href="{{ page.permalink }}">{{ page.title }}</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% if posts.pages | length > recent_count %}
+        <p style="text-align: center; margin-top: 1rem;">
+            <a href="/posts" style="color: var(--post-link);">View all {{ posts.pages | length }} posts →</a>
+        </p>
+        {% endif %}
+        {% endif %}
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

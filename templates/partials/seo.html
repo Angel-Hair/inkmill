@@ -1,0 +1,169 @@
+{# SEO / social metadata for inkmill
+   Description: page.description > 正文自动截取 > 站点简介
+   Share image: page.extra.cover > 正文首图 > extra.seo.default_image #}
+{%- set seo = config.extra.seo -%}
+
+{#- ── Title ───────────────────────────────────────── -#}
+{%- set meta_title = config.title -%}
+{%- if page is defined and page.title -%}
+    {%- set meta_title = page.title -%}
+{%- elif section is defined and section.title -%}
+    {%- set meta_title = section.title -%}
+{%- elif term is defined and term.name -%}
+    {%- set meta_title = term.name -%}
+{%- elif taxonomy is defined and taxonomy.name -%}
+    {%- set meta_title = taxonomy.name | capitalize -%}
+{%- endif -%}
+{%- if meta_title == config.title -%}
+    {%- set document_title = config.title -%}
+{%- else -%}
+    {%- set document_title = meta_title ~ " | " ~ config.title -%}
+{%- endif -%}
+
+{#- ── Description ─────────────────────────────────── -#}
+{%- set seo_description = config.description -%}
+{%- if page is defined -%}
+    {%- if page.description -%}
+        {%- set seo_description = page.description -%}
+    {%- elif page.content -%}
+        {# Tera 字符串不解析 "\n" 转义；下方 from 参数包含一个真实换行符 #}
+        {%- set seo_description = page.content
+            | replace(from="><", to="> <")
+            | striptags
+            | replace(from="&lt;", to="<")
+            | replace(from="&gt;", to=">")
+            | replace(from="&quot;", to='"')
+            | replace(from="&#39;", to="'")
+            | replace(from="&nbsp;", to=" ")
+            | replace(from="&amp;", to="&")
+            | replace(from="
+", to=" ")
+            | trim
+            | truncate(length=120) -%}
+    {%- endif -%}
+{%- elif section is defined and section.description -%}
+    {%- set seo_description = section.description -%}
+{%- endif -%}
+
+{#- ── Share image ─────────────────────────────────── -#}
+{%- set fallback_image = seo.default_image | default(value=config.extra.favicon | default(value="/favicon.svg")) -%}
+{%- set image_path = fallback_image -%}
+{%- if page is defined and page.extra.cover -%}
+    {%- set image_path = page.extra.cover -%}
+{%- elif page is defined and page.content -%}
+    {%- set content_parts = page.content | split(pat="<img") -%}
+    {%- if content_parts | length > 1 -%}
+        {%- set img_tail = content_parts | nth(n=1) -%}
+        {%- set src_parts = img_tail | split(pat="src=") -%}
+        {%- if src_parts | length > 1 -%}
+            {%- set src_tail = src_parts | nth(n=1) -%}
+            {%- if src_tail is starting_with('"') -%}
+                {%- set quote_parts = src_tail | split(pat='"') -%}
+                {%- if quote_parts | length > 1 -%}
+                    {%- set image_path = quote_parts | nth(n=1) -%}
+                {%- endif -%}
+            {%- elif src_tail is starting_with("'") -%}
+                {%- set quote_parts = src_tail | split(pat="'") -%}
+                {%- if quote_parts | length > 1 -%}
+                    {%- set image_path = quote_parts | nth(n=1) -%}
+                {%- endif -%}
+            {%- else -%}
+                {%- set image_path = src_tail | split(pat=" ") | nth(n=0) | trim -%}
+            {%- endif -%}
+        {%- endif -%}
+    {%- endif -%}
+{%- endif -%}
+{%- if not image_path -%}
+    {%- set image_path = fallback_image -%}
+{%- endif -%}
+{%- if image_path is starting_with("http") or image_path is starting_with("//") -%}
+    {%- set og_image = image_path -%}
+{%- elif image_path is starting_with("/") -%}
+    {%- set og_image = config.base_url ~ image_path -%}
+{%- elif page is defined -%}
+    {%- set og_image = page.permalink ~ image_path -%}
+{%- elif section is defined -%}
+    {%- set og_image = section.permalink ~ image_path -%}
+{%- else -%}
+    {%- set og_image = config.base_url ~ "/" ~ image_path -%}
+{%- endif -%}
+
+{#- ── Core meta ───────────────────────────────────── -#}
+<title>{{ document_title }}</title>
+<meta name="description" content="{{ seo_description }}">
+<meta name="author" content="{{ config.author }}">
+
+{%- if current_url is defined %}
+<link rel="canonical" href="{{ current_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
+{%- else %}
+<meta name="robots" content="noindex">
+{%- endif %}
+
+{#- ── Open Graph / Twitter Card ───────────────────── -#}
+{%- if current_url is defined %}
+<meta property="og:type" content="{% if page is defined and page.components is containing('posts') %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:locale" content="{{ seo.locale | default(value='zh_CN') }}">
+<meta property="og:title" content="{{ meta_title }}">
+<meta property="og:description" content="{{ seo_description }}">
+<meta property="og:url" content="{{ current_url }}">
+<meta property="og:image" content="{{ og_image }}">
+{%- if page is defined and page.components is containing('posts') %}
+<meta property="article:published_time" content="{{ page.date | date(format='%+') }}">
+{%- if page.updated %}
+<meta property="article:modified_time" content="{{ page.updated | date(format='%+') }}">
+{%- endif %}
+{%- endif %}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ meta_title }}">
+<meta name="twitter:description" content="{{ seo_description }}">
+<meta name="twitter:image" content="{{ og_image }}">
+{%- endif %}
+
+{#- ── Search engine verification ──────────────────── -#}
+{%- if seo.baidu_verification %}
+<meta name="baidu-site-verification" content="{{ seo.baidu_verification }}">
+{%- endif %}
+{%- if seo.google_verification %}
+<meta name="google-site-verification" content="{{ seo.google_verification }}">
+{%- endif %}
+{%- if seo.bing_verification %}
+<meta name="msvalidate.01" content="{{ seo.bing_verification }}">
+{%- endif %}
+
+{#- ── JSON-LD ─────────────────────────────────────── -#}
+{%- if current_url is defined and page is defined and page.components is containing('posts') %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ meta_title | json_encode | replace(from="</", to="<\/") | safe }},
+  "description": {{ seo_description | json_encode | replace(from="</", to="<\/") | safe }},
+  "image": {{ og_image | json_encode | replace(from="</", to="<\/") | safe }},
+  "datePublished": {{ page.date | date(format="%+") | json_encode | safe }},
+  "dateModified": {{ page.updated | default(value=page.date) | date(format="%+") | json_encode | safe }},
+  "author": {
+    "@type": "Person",
+    "name": {{ config.author | json_encode | replace(from="</", to="<\/") | safe }}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.permalink | json_encode | safe }}
+  },
+  "url": {{ page.permalink | json_encode | safe }},
+  "inLanguage": "zh-Hans"
+}
+</script>
+{%- elif current_url is defined and current_path == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ config.title | json_encode | replace(from="</", to="<\/") | safe }},
+  "url": {{ config.base_url | json_encode | safe }},
+  "description": {{ config.description | json_encode | replace(from="</", to="<\/") | safe }},
+  "inLanguage": "zh-Hans"
+}
+</script>
+{%- endif %}

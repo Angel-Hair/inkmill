@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">{{ taxonomy.name | title }}</h1>
+
+    {% if taxonomy.name == "categories" %}
+    <div class="categories-card">
+        {% for term in terms %}
+        <div class="terminal-card">
+            <h3 class="terminal-title">
+                <span class="prompt">$</span>
+                <a href="{{ term.permalink }}">{{ term.name }}</a>
+                <span class="count">({{ term.pages | length }})</span>
+            </h3>
+            <ul class="terminal-body">
+                {% for page in term.pages %}
+                <li>
+                    <a href="{{ page.permalink }}">{{ page.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    {# 先按 slug 预排，再稳定按 page_count 排序后反转：数量降序，同数按 slug 升序 #}
+    {% set sorted_tags = terms
+        | sort(attribute="slug", case_sensitive=false)
+        | reverse
+        | sort(attribute="page_count")
+        | reverse %}
+    <div class="tag-cloud-tags">
+        {% for term in sorted_tags %}
+            <a href="{{ term.permalink }}">{{ term.name }} <small>({{ term.pages | length }})</small></a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

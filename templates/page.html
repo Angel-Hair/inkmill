@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <article class="post-wrap">
+        {% set is_post = page.components is containing("posts") %}
+        {% if is_post %}
+        <header class="post-header">
+            <h1 class="post-title">{{ page.title }}</h1>
+            <div class="post-meta">
+                {% if config.extra.post_show_author | default(value=true) %}
+                    <span>Author: {{ config.author }}</span>
+                {% endif %}
+                {% if config.extra.post_show_date | default(value=true) %}
+                    <span>Date: {{ page.date | date(format="%B %d, %Y") }}</span>
+                {% endif %}
+                {% if config.extra.post_show_category | default(value=true) and page.taxonomies.categories %}
+                    <span>
+                        Category:
+                        {% for cat in page.taxonomies.categories %}
+                            <a href="{{ get_taxonomy_url(kind='categories', name=cat) }}">{{ cat }}</a>{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </span>
+                {% endif %}
+            </div>
+        </header>
+        {% endif %}
+
+        {% if is_post and page.toc %}
+        <div class="post-toc">
+            <div class="tocbot-list">
+            <ul>
+                {% for h1 in page.toc %}
+                <li>
+                    <a href="{{ h1.permalink }}">{{ h1.title }}</a>
+                    {% if h1.children %}
+                    <ul class="toc-sublist collapsed">
+                        {% for h2 in h1.children %}
+                        <li>
+                            <a href="{{ h2.permalink }}">{{ h2.title }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            </div>
+            <div class="toc-menu">
+                <a class="toc-expand" onclick="toggleToc()">Expand all</a>
+                <a onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</a>
+                <a onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">Go to bottom</a>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="post-content">
+            {{ page.content | safe }}
+        </div>
+
+        {# Tags #}
+        {% if page.taxonomies.tags %}
+        <section class="post-tags">
+            <div>
+                <span>Tag(s):</span>
+                <span class="tag">
+                    {% for tag in page.taxonomies.tags %}
+                        <a href="{{ get_taxonomy_url(kind='tags', name=tag) }}"># {{ tag }}</a>
+                    {% endfor %}
+                </span>
+            </div>
+            <div>
+                <a href="javascript:window.history.back();">back</a>
+                <span>· </span>
+                <a href="/">home</a>
+            </div>
+        </section>
+        {% endif %}
+
+        {# Prev/Next #}
+        <section class="post-nav">
+            {% if page.lighter %}
+                <a class="prev" rel="prev" href="{{ page.lighter.permalink }}">{{ page.lighter.title }}</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+            {% if page.heavier %}
+                <a class="next" rel="next" href="{{ page.heavier.permalink }}">{{ page.heavier.title }}</a>
+            {% else %}
+                <span></span>
+            {% endif %}
+        </section>
+    </article>
+
+    {# Giscus comments — only shown when repo_id is configured #}
+    {% if config.extra.giscus_repo_id %}
+    <div class="giscus-container">
+        <script src="https://giscus.app/client.js"
+            data-repo="{{ config.extra.giscus_repo }}"
+            data-repo-id="{{ config.extra.giscus_repo_id }}"
+            data-category="{{ config.extra.giscus_category }}"
+            data-category-id="{{ config.extra.giscus_category_id }}"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="preferred_color_scheme"
+            data-lang="zh-CN"
+            crossorigin="anonymous"
+            async>
+        </script>
+    </div>
+    {% endif %}
+</div>
+
+{% if page.toc %}
+<script>
+// Expand/collapse toggle
+function toggleToc() {
+    var btn = document.querySelector('.toc-expand');
+    var lists = document.querySelectorAll('.toc-sublist');
+    var expanded = btn.getAttribute('data-expanded');
+    if (expanded) {
+        btn.removeAttribute('data-expanded');
+        btn.textContent = 'Expand all';
+        lists.forEach(function(l) { l.classList.add('collapsed'); });
+    } else {
+        btn.setAttribute('data-expanded', '1');
+        btn.textContent = 'Collapse all';
+        lists.forEach(function(l) { l.classList.remove('collapsed'); });
+    }
+}
+
+// Scroll spy + auto-expand parent
+(function() {
+    var links = document.querySelectorAll('.post-toc a[href*="#"]');
+    if (!links.length) return;
+    var headings = [];
+    links.forEach(function(a) {
+        var href = a.getAttribute('href');
+        var hash = href.indexOf('#');
+        if (hash === -1) return;
+        var id = href.substring(hash + 1);
+        var el = document.getElementById(id);
+        if (el) headings.push({el: el, link: a});
+    });
+    if (!headings.length) return;
+    var active = null;
+    function onScroll() {
+        var top = window.scrollY + 80;
+        var current = headings[0];
+        for (var i = headings.length - 1; i >= 0; i--) {
+            if (headings[i].el.offsetTop <= top) {
+                current = headings[i];
+                break;
+            }
+        }
+        if (active !== current) {
+            if (active) active.link.classList.remove('active');
+            current.link.classList.add('active');
+            active = current;
+            // Auto-expand/collapse sublists
+            var expandBtn = document.querySelector('.toc-expand');
+            if (!expandBtn || !expandBtn.getAttribute('data-expanded')) {
+                var allSublists = document.querySelectorAll('.toc-sublist');
+                var li = current.link.closest('li');
+                var activeParent = li ? li.parentElement : null;
+                var shouldExpand = activeParent && activeParent.classList.contains('toc-sublist');
+                allSublists.forEach(function(sl) {
+                    if (sl === activeParent && shouldExpand) {
+                        sl.classList.remove('collapsed');
+                    } else {
+                        sl.classList.add('collapsed');
+                    }
+                });
+            }
+        }
+    }
+    window.addEventListener('scroll', onScroll, {passive: true});
+    onScroll();
+})();
+</script>
+{% endif %}
+
+{% if is_post %}
+{# ECharts loader — only activates when .echarts-option elements exist on the page #}
+<script>
+(function() {
+    var options = document.querySelectorAll('.echarts-option');
+    if (!options.length) return;
+
+    // Determine current theme from page's data-theme attribute
+    function getEChartsTheme() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        // ECharts v6 built-in themes: 'default' (v6 new default, light), 'dark'
+        return attr === 'dark' ? 'dark' : 'default';
+    }
+
+    // Dynamically load ECharts CDN (v6)
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js';
+    script.onload = function () {
+        // Check if any chart needs GL (3D)
+        var needsGL = document.querySelector('.echarts-gl-needed');
+
+        // Cache theme info once for all charts
+        var initialTheme = getEChartsTheme();
+        var isDark = initialTheme === 'dark';
+        var darkBg = isDark
+            ? getComputedStyle(document.documentElement).getPropertyValue('--bg-color').trim()
+            : null;
+
+        function initCharts() {
+            // Initialize all charts on the page
+            options.forEach(function(opt) {
+                var targetId = opt.dataset.target;
+                var dom = document.getElementById(targetId);
+                if (!dom) return;
+
+                try {
+                    var option = JSON.parse(opt.textContent);
+                    if (!option.textStyle) option.textStyle = {};
+                    if (!option.textStyle.fontFamily) {
+                        option.textStyle.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+                    }
+                    // Auto-detect GL vs 2D: use canvas for 3D, svg for 2D
+                    var isGL = option.grid3D || option.geo3D || option.xAxis3D || (option.series && option.series.some(function(s) {
+                        return s.type === 'surface' || s.type === 'scatter3D' || s.type === 'bar3D' || s.type === 'line3D' || s.type === 'lines3D';
+                    }));
+                    var rendererOpts = isGL ? {} : { renderer: 'svg' };
+                    var chart = echarts.init(dom, initialTheme, rendererOpts);
+                    chart.setOption(option);
+                    // Override dark theme background to match site
+                    if (isDark) {
+                        chart.setOption({ backgroundColor: darkBg }, false);
+                    }
+                } catch (e) {
+                    console.error('ECharts parse error for ' + targetId + ':', e);
+                    return;
+                }
+
+                // Responsive resize
+                if (window.ResizeObserver) {
+                    new ResizeObserver(function() { chart.resize(); }).observe(dom);
+                }
+
+                // Register for theme switching
+                window.__echartsInstances = window.__echartsInstances || [];
+                window.__echartsInstances.push(chart);
+            });
+        }
+
+        if (needsGL) {
+            // Load echarts-gl before initializing 3D charts
+            var glScript = document.createElement('script');
+            glScript.src = 'https://cdn.jsdelivr.net/npm/echarts-gl@2.1.0/dist/echarts-gl.min.js';
+            glScript.onload = initCharts;
+            glScript.onerror = function() {
+                console.error('Failed to load ECharts GL from CDN');
+                initCharts(); // fallback
+            };
+            document.head.appendChild(glScript);
+        } else {
+            initCharts();
+        }
+    };
+    script.onerror = function() {
+        console.error('Failed to load ECharts from CDN');
+    };
+    document.head.appendChild(script);
+})();
+</script>
+
+{# Mermaid diagram loader — only activates when .mermaid elements exist #}
+<script>
+(function() {
+    var mermaidEls = document.querySelectorAll('.mermaid');
+    if (!mermaidEls.length) return;
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js';
+    script.onload = function() {
+        var theme = document.documentElement.getAttribute('data-theme');
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: theme === 'dark' ? 'dark' : 'default',
+            securityLevel: 'loose'
+        });
+
+        // Save original text for theme-switch re-render
+        mermaidEls.forEach(function(el) {
+            el.setAttribute('data-mermaid-original', el.textContent);
+        });
+
+        mermaid.run({ nodes: mermaidEls });
+
+        // Register re-render callback for theme.js
+        window.__mermaidRerender = function(newTheme) {
+            var all = document.querySelectorAll('.mermaid');
+            all.forEach(function(el) {
+                var original = el.getAttribute('data-mermaid-original');
+                if (original) {
+                    el.innerHTML = original;
+                    el.removeAttribute('data-processed');
+                }
+            });
+            if (all.length > 0) {
+                mermaid.initialize({
+                    startOnLoad: false,
+                    theme: newTheme === 'dark' ? 'dark' : 'default',
+                    securityLevel: 'loose'
+                });
+                mermaid.run({ nodes: all });
+            }
+        };
+    };
+    script.onerror = function() {
+        console.error('Failed to load Mermaid from CDN');
+    };
+    document.head.appendChild(script);
+})();
+</script>
+
+{# Footnote reference tooltips — fills data-tooltip on each <sup class="footnote-reference"> #}
+<script>
+(function() {
+    var refs = document.querySelectorAll('sup.footnote-reference');
+    if (!refs.length) return;
+
+    // Extract footnote text for tooltip: keep link labels + URLs, drop backrefs (↩ / ↩2)
+    function extractText(li) {
+        var clone = li.cloneNode(true);
+        clone.querySelectorAll('a').forEach(function(a) {
+            var href = a.getAttribute('href') || '';
+            if (href.indexOf('#') === 0) {
+                a.remove();  // internal anchors (backrefs, nested refs)
+                return;
+            }
+            var label = a.textContent.trim();
+            // autolink 的文本即 URL（label === href），避免重复
+            var text = label + (href && href !== label ? ' (' + href + ')' : '');
+            a.replaceWith(document.createTextNode(text));
+        });
+        return clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    refs.forEach(function(sup) {
+        var a = sup.querySelector('a[href^="#fn-"]');
+        if (!a) return;
+        var li = document.getElementById(a.getAttribute('href').substring(1));
+        if (!li) return;
+        var text = extractText(li);
+        if (text) sup.setAttribute('data-tooltip', text);
+    });
+})();
+</script>
+{% endif %}
+
+{% endblock %}
