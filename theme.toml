@@ -1,5 +1,5 @@
 name = "inkmill"
-description = "A Chic-inspired Zola blog theme with light/dark mode, search, KaTeX, ECharts, Mermaid and custom shortcodes."
+description = "A clean Zola blog theme with light/dark mode, search, KaTeX, ECharts, Mermaid and custom shortcodes."
 homepage = "https://github.com/Angel-Hair/inkmill-theme"
 min_version = "0.22.1"
 tags = ["blog", "dark-mode", "search", "katex", "mermaid", "echarts", "shortcodes"]
@@ -44,8 +44,3 @@ bing_verification = ""
 [author]
 name = "inkmill contributors"
 homepage = "https://github.com/Angel-Hair/inkmill-theme"
-
-[original]
-author = "Siricee"
-homepage = "https://github.com/Siricee/hexo-theme-Chic"
-repo = "https://github.com/Siricee/hexo-theme-Chic"

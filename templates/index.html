@@ -3,7 +3,7 @@
 {% block content %}
 <div class="container">
     {% if paginator %}
-        {# Posts list — Chic archive style, grouped by year #}
+        {# Posts list — archive style, grouped by year #}
         <div class="post-wrap archive">
             {% set_global last_year = "" %}
             {% for page in paginator.pages %}
@@ -30,7 +30,7 @@
             {% endif %}
         </nav>
     {% else %}
-        {# Home — Chic-style profile intro #}
+        {# Home — profile intro #}
         <div class="intro">
             <div class="avatar">
                 <a href="/posts"><img src="{{ config.extra.avatar | default(value='/images/avatar.svg') }}" alt="avatar"></a>

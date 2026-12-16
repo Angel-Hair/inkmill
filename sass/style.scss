@@ -1,7 +1,7 @@
 @use "variables";
 
 // ═══════════════════════════════════════════════════
-//  inkmill Zola theme — aligned to Chic
+//  inkmill Zola theme
 // ═══════════════════════════════════════════════════
 
 // ── Reset & Base ─────────────────────────────────
@@ -53,7 +53,7 @@ a {
     width: 100%;
 }
 
-// ── Navbar (Chic-style) ──────────────────────────
+// ── Navbar ───────────────────────────────────────
 .navbar {
     position: sticky;
     top: 0;
@@ -176,7 +176,7 @@ a {
     }
 }
 
-// ── Footer (Chic-style) ──────────────────────────
+// ── Footer ───────────────────────────────────────
 .footer {
     height: 4rem;
     width: 100%;
@@ -192,7 +192,7 @@ a {
 }
 
 // ═══════════════════════════════════════════════════
-//  HOME — Chic profile intro
+//  HOME — profile intro
 // ═══════════════════════════════════════════════════
 .intro {
     text-align: center;
@@ -283,7 +283,7 @@ a {
     }
 }
 
-// ── Archive (Chic-style, year-grouped posts) ─────
+// ── Archive — year-grouped posts ─────────────────
 .post-wrap.archive {
     padding-top: 2rem;
 
@@ -374,7 +374,7 @@ a {
         }
     }
 
-    // ── Post Content (Chic-aligned) ──────────────
+    // ── Post Content ─────────────────────────────
     .post-content {
         padding-top: 1rem;
         line-height: 1.75;
@@ -389,7 +389,7 @@ a {
         h3 { font-size: 1.3rem; }
         h4 { font-size: 1.15rem; }
 
-        // Chic heading prefixes
+        // Heading prefixes
         h1::before { content: "# "; margin-right: 5px; color: var(--post-link); }
         h2::before { content: "# "; margin-right: 5px; color: var(--post-link); }
         h3::before { content: "| "; margin-right: 5px; color: var(--post-link); }
@@ -414,7 +414,7 @@ a {
             p { margin: 0; }
         }
 
-        // ── Code (Chic-style) ──────────────────────
+        // ── Code ──────────────────────────────────
         code {
             padding: 3px 5px;
             border-radius: 4px;
@@ -606,7 +606,7 @@ a {
 }
 
 // ═══════════════════════════════════════════════════
-//  TOC — fixed right (Chic-style)
+//  TOC — fixed right
 // ═══════════════════════════════════════════════════
 .post-toc {
     position: fixed;
@@ -716,7 +716,7 @@ a {
     }
 }
 
-// ── Category Card (Chic-integrated) ──────────────
+// ── Category Card ────────────────────────────────
 .terminal-card {
     min-width: 0;
     padding: 1rem 1.2rem;

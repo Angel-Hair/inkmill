@@ -2,7 +2,7 @@
 # 本文件仅用于主题仓库自带的 Demo 站点；主题消费方应使用自己的 config.toml。
 base_url = "https://example.com"
 title = "inkmill Demo"
-description = "A Chic-inspired Zola blog theme with light/dark mode and rich shortcodes."
+description = "A clean Zola blog theme with light/dark mode and rich shortcodes."
 author = "Demo Author"
 
 # ── Build ─────────────────────────────────────────
