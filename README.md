@@ -1,6 +1,6 @@
 # inkmill
 
-一个基于 [Zola](https://www.getzola.org/) 的博客主题，视觉风格贴近 Chic，支持亮/暗主题、分类与标签、站内搜索、KaTeX、ECharts、Mermaid 以及多种内容 shortcode。
+一个基于 [Zola](https://www.getzola.org/) 的博客主题，设计风格最初受到 Chic 的启发，支持亮/暗主题、分类与标签、站内搜索、KaTeX、ECharts、Mermaid 以及多种内容 shortcode。
 
 本仓库根目录同时是一个可直接运行的 Demo 站点。主题文件与 Demo 配置/内容放在同一个仓库里，方便直接 `zola serve` 预览；消费方把本仓库作为 submodule 放入 `themes/inkmill` 后，Demo 的 `content/` 不会被加载，消费方使用自己的内容。
 
@@ -100,15 +100,18 @@ shortcode 引用的 CSV / TOML / JSON / 图片放在文章同目录的 `assets/`
 ├── static/              # 主题 JS 与 Demo 占位素材
 ├── templates/           # 主题模板与 shortcodes
 ├── theme.toml           # Zola 主题元数据与默认配置
+├── LICENSE              # MIT
 ├── THIRD_PARTY_NOTICES.md
 └── README.md
 ```
 
 ## 致谢
 
-- 视觉风格参考 [hexo-theme-Chic](https://github.com/Siricee/hexo-theme-Chic)（作者 Siricee）。
+- 设计灵感参考 [hexo-theme-Chic](https://github.com/Siricee/hexo-theme-Chic)（作者 Siricee）。
 - 首页社交图标来自 [Bootstrap Icons](https://github.com/twbs/icons)，MIT 许可，详见 `THIRD_PARTY_NOTICES.md`。
 
 ## License
 
-尚未选定公开发布许可证。原 `hexo-theme-Chic` 使用 [CC BY-NC-SA 4.0](https://github.com/Siricee/hexo-theme-Chic/blob/master/LICENSE.md) 许可；若本主题被视为其衍生作品，公开发布时需要遵守署名、非商业性使用与相同方式共享条款。建议在正式公开前确认并补充 `LICENSE`。
+本仓库中的主题源码与 Demo 站点内容采用 [MIT](LICENSE) 许可，除非另有说明。
+
+第三方资产遵循各自许可证，详见 `THIRD_PARTY_NOTICES.md`。
