@@ -402,6 +402,13 @@ a {
             &:hover { color: var(--post-link-hover); text-decoration: underline; }
         }
 
+        // Long display formulas scroll inside their block instead of widening the page.
+        .katex-display {
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
         ul, ol { padding-left: 2em; margin-bottom: 0.8em; }
         li { margin-bottom: .25em; }
 
