@@ -4,6 +4,8 @@
 
 # inkmill
 
+[![CI](https://github.com/Angel-Hair/inkmill/actions/workflows/ci.yml/badge.svg)](https://github.com/Angel-Hair/inkmill/actions/workflows/ci.yml) · [在线 Demo](https://angel-hair.github.io/inkmill/)
+
 一个基于 [Zola](https://www.getzola.org/) 的博客主题，支持亮/暗主题、分类与标签、站内搜索、KaTeX、ECharts、Mermaid 以及多种内容组件。
 
 ## 特性
@@ -30,7 +32,7 @@
 在站点根目录执行：
 
 ```bash
-git submodule add https://github.com/Angel-Hair/inkmill-theme.git themes/inkmill
+git submodule add https://github.com/Angel-Hair/inkmill.git themes/inkmill
 git submodule update --init --recursive
 ```
 
@@ -80,7 +82,7 @@ theme = "inkmill"
 | `inkmill.mermaid` | Mermaid 图表 | body；`width`、`height` |
 | `inkmill.math` | KaTeX 公式 | body；`inline` |
 
-完整参数、YAML body 结构与示例见 [docs/components.md](https://github.com/Angel-Hair/inkmill-theme/blob/main/docs/components.md)；可运行示例见 [Demo 文章源码](https://github.com/Angel-Hair/inkmill-theme/blob/main/content/posts/demo/index.md)。
+完整参数、YAML body 结构与示例见 [docs/components.md](https://github.com/Angel-Hair/inkmill/blob/main/docs/components.md)；可运行示例见 [Demo 文章源码](https://github.com/Angel-Hair/inkmill/blob/main/content/posts/demo/index.md)。
 
 ## 配置项
 
@@ -105,7 +107,7 @@ theme = "inkmill"
 ## 注意
 
 - 站点未设置 `default_language` 时，Zola 生成 `search_index.en.js`，模板 `templates/base.html` 当前按这个文件名引入；如修改默认语言，需要同步调整模板或在站点侧覆盖 `base.html`。
-- 主题 Demo 默认 `base_url = "https://example.com"`，部署 Demo 或正式站点时请改成自己的地址。
+- 主题 Demo 默认 `base_url = "https://example.com"`；模板支持带路径的 `base_url`，可用于 GitHub Pages 项目页等子路径部署。
 - `static/giallo-*.css` 由 Zola 构建生成，不需要纳入版本控制。
 - Zola 0.23 仍兼容 `config.toml`，也支持 `zola.toml`；本主题不强制重命名配置文件。
 

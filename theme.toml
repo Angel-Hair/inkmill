@@ -1,6 +1,7 @@
 name = "inkmill"
 description = "A clean Zola blog theme with light/dark mode, search, component-based KaTeX, ECharts, Mermaid and Tera content components."
-homepage = "https://github.com/Angel-Hair/inkmill-theme"
+homepage = "https://github.com/Angel-Hair/inkmill"
+demo = "https://angel-hair.github.io/inkmill/"
 min_version = "0.23.6"
 license = "MIT"
 tags = ["blog", "dark-mode", "search", "katex", "mermaid", "echarts", "components"]
@@ -41,4 +42,4 @@ bing_verification = ""
 
 [author]
 name = "inkmill contributors"
-homepage = "https://github.com/Angel-Hair/inkmill-theme"
+homepage = "https://github.com/Angel-Hair/inkmill"
