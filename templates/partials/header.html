@@ -4,9 +4,9 @@
             <div class="header-logo"><a href="/">{{ config.title }}</a></div>
             <div class="menu">
                 {% for item in config.extra.nav_items %}
-                    {% set item_url = item.url | trim_end_matches(pat="/") %}
-                    {% set current = current_path | default(value="") | trim_end_matches(pat="/") %}
-                    <a class="menu-item {% if current is starting_with(item_url) %}active{% endif %}" href="{{ item.url }}">{{ item.name }}</a>
+                    {% set item_url = item.url | trim_end(pat="/") %}
+                    {% set current = current_path | default(value="") | trim_end(pat="/") %}
+                    <a class="menu-item {% if current is starting_with(pat=item_url) %}active{% endif %}" href="{{ item.url }}">{{ item.name }}</a>
                 {% endfor %}
                 <button class="search-toggle" id="search-toggle" aria-label="Search" title="Search">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -1,9 +1,9 @@
 name = "inkmill"
-description = "A clean Zola blog theme with light/dark mode, search, KaTeX, ECharts, Mermaid and custom shortcodes."
+description = "A clean Zola blog theme with light/dark mode, search, component-based KaTeX, ECharts, Mermaid and Tera content components."
 homepage = "https://github.com/Angel-Hair/inkmill-theme"
-min_version = "0.22.1"
+min_version = "0.23.6"
 license = "MIT"
-tags = ["blog", "dark-mode", "search", "katex", "mermaid", "echarts", "shortcodes"]
+tags = ["blog", "dark-mode", "search", "katex", "mermaid", "echarts", "components"]
 
 # 主题默认配置：消费方可在自己的配置文件中覆盖。
 [extra]

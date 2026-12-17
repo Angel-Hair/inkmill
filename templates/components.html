@@ -1,0 +1,203 @@
+{# inkmill content components for Zola 0.23+ (Tera 2)
+   Keep rendered HTML lines unindented: component output is still parsed by
+   Markdown, and indented closing tags after a blank line become code blocks. #}
+
+{% component inkmill.admonition(type: string, title: string = "") -%}
+<div class="admonition admonition-{{ type }}">
+<div class="admonition-icon" aria-hidden="true">
+{%- if type == "info" %}
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-45 12 12)"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.89A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.89A2 2 0 0 0 5 15.24Z"/></g></svg>
+{%- elif type == "tip" %}
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4v-4.5c0-.5.3-1 .7-1.4C15.8 10 17 8.2 17 6A5 5 0 0 0 7 6c0 2.2 1.2 4 2.3 5.1.4.4.7.9.7 1.4V17z"/><line x1="10" y1="20" x2="14" y2="20"/></svg>
+{%- elif type == "caution" %}
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20L12 3z"/><line x1="12" y1="10" x2="12" y2="15"/><circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"/></svg>
+{%- elif type == "warning" %}
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="7" x2="12" y2="13"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+{%- else %}
+{{ throw(message="Unknown admonition type: " ~ type ~ ". Use: info, tip, caution, warning") }}
+{%- endif %}
+</div>
+<div class="admonition-body">
+{%- if title %}
+<div class="admonition-title">{{ title }}</div>
+{%- endif %}
+<div class="admonition-content">
+{{ body | markdown | safe }}
+</div>
+</div>
+</div>
+{%- endcomponent %}
+
+{% component inkmill.card(title: string, subtitle: string = "", left: string = "", type: string = "", color: string = "", @page) -%}
+{%- set card_left = left -%}
+{%- set card_type = type -%}
+{%- if not card_type and card_left -%}
+{%- if card_left is starting_with(pat="http")
+   or card_left is ending_with(pat=".jpg")
+   or card_left is ending_with(pat=".jpeg")
+   or card_left is ending_with(pat=".png")
+   or card_left is ending_with(pat=".gif")
+   or card_left is ending_with(pat=".webp")
+   or card_left is ending_with(pat=".svg")
+   or card_left is ending_with(pat=".avif") -%}
+{%- set card_type = "image" -%}
+{%- else -%}
+{%- set card_type = "text" -%}
+{%- endif -%}
+{%- endif -%}
+{%- if card_type == "text" and card_left -%}
+{%- set initials = card_left | upper | truncate(length=2, end="") -%}
+{%- endif -%}
+{%- if card_type == "image" and card_left -%}
+{%- if card_left is starting_with(pat="http") -%}
+{%- set img_src = card_left -%}
+{%- else -%}
+{%- set img_src = "/" ~ page.colocated_path ~ "assets/" ~ card_left -%}
+{%- endif -%}
+{%- endif -%}
+<div class="card"{% if color %} style="--card-accent: {{ color }}; background: color-mix(in srgb, {{ color }} 6%, var(--card-bg))"{% endif %}>
+{%- if card_left %}
+<div class="card-left">
+{%- if card_type == "image" %}
+<div class="card-avatar-img-wrap">
+<img class="card-avatar-img" src="{{ img_src }}" alt="">
+</div>
+{%- elif card_type == "emoji" %}
+<div class="card-avatar card-avatar-emoji" aria-hidden="true">{{ card_left }}</div>
+{%- else %}
+<div class="card-avatar card-avatar-text" aria-hidden="true">{{ initials }}</div>
+{%- endif %}
+</div>
+{%- endif %}
+<div class="card-body">
+<div class="card-title">{{ title }}</div>
+{%- if subtitle %}
+<div class="card-subtitle">{{ subtitle }}</div>
+{%- endif %}
+<div class="card-content">
+{{ body | markdown | safe }}
+</div>
+</div>
+</div>
+{%- endcomponent %}
+
+{% component inkmill.stats() -%}
+{%- set items = load_data(literal=body, format="yaml") -%}
+<div class="stats-grid" style="--stats-count: {{ items | length }}">
+{%- for item in items %}
+{%- set color = item?.color | default(value="") %}
+<div class="stat-card"{% if color %} style="--stat-accent: {{ color }}; --stat-accent-light: color-mix(in srgb, {{ color }} 35%, #fff)"{% endif %}>
+<div class="stat-value">{{ item.value }}</div>
+<div class="stat-label">{{ item.label }}</div>
+</div>
+{%- endfor %}
+</div>
+{%- endcomponent %}
+
+{% component inkmill.timeline(color: string = "") -%}
+{%- set items = load_data(literal=body, format="yaml") -%}
+<div class="timeline"{% if color %} style="--timeline-accent: {{ color }}"{% endif %}>
+{%- for item in items %}
+{%- set year = item?.year | default(value="") %}
+{%- set description = item?.description | default(value="") %}
+<div class="tl-item">
+<span class="tl-year">{{ year }}</span>
+{%- if description %}{{ description | markdown(inline=true) | safe }}{% endif %}
+</div>
+{%- endfor %}
+</div>
+{%- endcomponent %}
+
+{% component inkmill.table(src: string, @page) -%}
+{%- if not src %}
+{{ throw(message="inkmill.table requires a 'src' parameter (CSV or TOML file path)") }}
+{%- endif %}
+{%- if src is containing(pat="/") -%}
+{%- set data_path = src -%}
+{%- else -%}
+{%- set data_path = "assets/" ~ src -%}
+{%- endif -%}
+{%- set full_path = page.colocated_path ~ data_path -%}
+{%- if src is ending_with(pat=".csv") -%}
+{%- set data = load_data(path=full_path, format="csv") -%}
+{%- set headers = data.headers -%}
+{%- set rows = data.records -%}
+{%- set caption = "" -%}
+{%- elif src is ending_with(pat=".toml") -%}
+{%- set data = load_data(path=full_path, format="toml") -%}
+{%- if not data?.headers or not data?.rows %}
+{{ throw(message="TOML table requires 'headers' and 'rows' keys") }}
+{%- endif -%}
+{%- set headers = data.headers -%}
+{%- set rows = data.rows -%}
+{%- set caption = data?.caption | default(value="") -%}
+{%- else -%}
+{{ throw(message="inkmill.table only supports .csv and .toml files") }}
+{%- endif -%}
+<div class="table-wrapper">
+<table>
+{%- if caption %}<caption>{{ caption }}</caption>{%- endif %}
+<thead>
+<tr>
+{%- for h in headers %}
+<th>{{ h }}</th>
+{%- endfor %}
+</tr>
+</thead>
+<tbody>
+{%- for row in rows %}
+<tr>
+{%- for cell in row %}
+<td>{{ cell }}</td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+{%- endcomponent %}
+
+{% component inkmill.echarts(src: string, width: string = "75%", height: string = "300px", gl: bool = false, @page) -%}
+{%- if not src %}
+{{ throw(message="inkmill.echarts requires a 'src' parameter (JSON file path, relative to post directory)") }}
+{%- endif %}
+{%- if src is containing(pat="/") -%}
+{%- set data_path = page.colocated_path ~ src -%}
+{%- else -%}
+{%- set data_path = page.colocated_path ~ "assets/" ~ src -%}
+{%- endif -%}
+{%- set chart_json = load_data(path=data_path, format="plain") -%}
+<div class="echarts-container" style="width:{{ width }}; height:{{ height }};">
+<div class="echarts-chart" style="width:100%; height:100%;"></div>
+<script type="application/json" class="echarts-option">{{- chart_json | safe -}}</script>
+</div>
+{%- if gl %}
+<script class="echarts-gl-needed"></script>
+{%- endif %}
+{%- endcomponent %}
+
+{% component inkmill.mermaid(width: string = "75%", height: string = "") -%}
+<pre class="mermaid" style="width:{{ width }};{% if height %} height:{{ height }};{% endif %}">
+{{ body }}
+</pre>
+{%- endcomponent %}
+
+{% component inkmill.math(inline: bool = false) -%}
+{%- set content = body
+    | trim
+    | escape_html
+    | replace(from=`\\`, to=`&#92;`)
+    | replace(from=`_`, to=`&#95;`)
+    | replace(from=`*`, to=`&#42;`)
+    | replace(from="`", to=`&#96;`)
+    | replace(from=`~`, to=`&#126;`)
+    | replace(from=`[`, to=`&#91;`)
+    | replace(from=`]`, to=`&#93;`)
+    | replace(from=`|`, to=`&#124;`)
+-%}
+{%- if inline -%}
+<span class="inkmill-math" data-display="false">{{ content | safe }}</span>
+{%- else -%}
+<div class="inkmill-math" data-display="true">{{ content | safe }}</div>
+{%- endif -%}
+{%- endcomponent %}

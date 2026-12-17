@@ -48,7 +48,7 @@
 {#- ── Share image ─────────────────────────────────── -#}
 {%- set fallback_image = seo.default_image | default(value=config.extra.favicon | default(value="/favicon.svg")) -%}
 {%- set image_path = fallback_image -%}
-{%- if page is defined and page.extra.cover -%}
+{%- if page is defined and page.extra?.cover -%}
     {%- set image_path = page.extra.cover -%}
 {%- elif page is defined and page.content -%}
     {%- set content_parts = page.content | split(pat="<img") -%}
@@ -57,12 +57,12 @@
         {%- set src_parts = img_tail | split(pat="src=") -%}
         {%- if src_parts | length > 1 -%}
             {%- set src_tail = src_parts | nth(n=1) -%}
-            {%- if src_tail is starting_with('"') -%}
+            {%- if src_tail is starting_with(pat='"') -%}
                 {%- set quote_parts = src_tail | split(pat='"') -%}
                 {%- if quote_parts | length > 1 -%}
                     {%- set image_path = quote_parts | nth(n=1) -%}
                 {%- endif -%}
-            {%- elif src_tail is starting_with("'") -%}
+            {%- elif src_tail is starting_with(pat="'") -%}
                 {%- set quote_parts = src_tail | split(pat="'") -%}
                 {%- if quote_parts | length > 1 -%}
                     {%- set image_path = quote_parts | nth(n=1) -%}
@@ -76,9 +76,9 @@
 {%- if not image_path -%}
     {%- set image_path = fallback_image -%}
 {%- endif -%}
-{%- if image_path is starting_with("http") or image_path is starting_with("//") -%}
+{%- if image_path is starting_with(pat="http") or image_path is starting_with(pat="//") -%}
     {%- set og_image = image_path -%}
-{%- elif image_path is starting_with("/") -%}
+{%- elif image_path is starting_with(pat="/") -%}
     {%- set og_image = config.base_url ~ image_path -%}
 {%- elif page is defined -%}
     {%- set og_image = page.permalink ~ image_path -%}
@@ -102,17 +102,17 @@
 
 {#- ── Open Graph / Twitter Card ───────────────────── -#}
 {%- if current_url is defined %}
-<meta property="og:type" content="{% if page is defined and page.components is containing('posts') %}article{% else %}website{% endif %}">
+<meta property="og:type" content="{% if page is defined and page.components is containing(pat='posts') %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ config.title }}">
 <meta property="og:locale" content="{{ seo.locale | default(value='zh_CN') }}">
 <meta property="og:title" content="{{ meta_title }}">
 <meta property="og:description" content="{{ seo_description }}">
 <meta property="og:url" content="{{ current_url }}">
 <meta property="og:image" content="{{ og_image }}">
-{%- if page is defined and page.components is containing('posts') %}
-<meta property="article:published_time" content="{{ page.date | date(format='%+') }}">
+{%- if page is defined and page.components is containing(pat='posts') %}
+<meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
 {%- if page.updated %}
-<meta property="article:modified_time" content="{{ page.updated | date(format='%+') }}">
+<meta property="article:modified_time" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
 {%- endif %}
 {%- endif %}
 <meta name="twitter:card" content="summary">
@@ -133,7 +133,7 @@
 {%- endif %}
 
 {#- ── JSON-LD ─────────────────────────────────────── -#}
-{%- if current_url is defined and page is defined and page.components is containing('posts') %}
+{%- if current_url is defined and page is defined and page.components is containing(pat='posts') %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -141,8 +141,8 @@
   "headline": {{ meta_title | json_encode | replace(from="</", to="<\/") | safe }},
   "description": {{ seo_description | json_encode | replace(from="</", to="<\/") | safe }},
   "image": {{ og_image | json_encode | replace(from="</", to="<\/") | safe }},
-  "datePublished": {{ page.date | date(format="%+") | json_encode | safe }},
-  "dateModified": {{ page.updated | default(value=page.date) | date(format="%+") | json_encode | safe }},
+  "datePublished": {{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") | json_encode | safe }},
+  "dateModified": {% if page.updated %}{{ page.updated | date(format="%Y-%m-%dT%H:%M:%S%:z") | json_encode | safe }}{% else %}{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") | json_encode | safe }}{% endif %},
   "author": {
     "@type": "Person",
     "name": {{ config.author | json_encode | replace(from="</", to="<\/") | safe }}

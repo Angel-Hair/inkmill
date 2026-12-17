@@ -39,7 +39,7 @@
             <div class="description"><p>{{ config.description }}</p></div>
             <div class="links">
                 {% for link in config.extra.social_links %}
-                    {% set is_external = link.url is starting_with("http") %}
+                    {% set is_external = link.url is starting_with(pat="http") %}
                     <a class="link-item" href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}" {% if is_external %}target="_blank" rel="noopener"{% endif %}>
                         {% include "partials/social_icon.html" %}
                     </a>
@@ -53,7 +53,7 @@
         {% if posts.pages | length > 0 %}
         <h2 class="recent-title">Recent Posts</h2>
         <ul class="post-list">
-            {% for page in posts.pages | slice(end=recent_count) %}
+            {% for page in posts.pages[:recent_count] %}
             <li class="post-item">
                 <div class="post-date">{{ page.date | date(format="%Y-%m-%d") }}</div>
                 <div class="post-title">
