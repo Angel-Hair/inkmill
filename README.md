@@ -2,10 +2,6 @@
 
 一个基于 [Zola](https://www.getzola.org/) 的博客主题，支持亮/暗主题、分类与标签、站内搜索、KaTeX、ECharts、Mermaid 以及多种内容组件。
 
-本仓库根目录同时是一个可直接运行的 Demo 站点。主题文件与 Demo 配置/内容放在同一个仓库里，方便直接 `zola serve` 预览；消费方把本仓库作为 submodule 放入 `themes/inkmill` 后，Demo 的 `content/` 不会被加载，消费方使用自己的内容。
-
-> 当前版本面向 **Zola 0.23.6+**，使用 Tera 2 components 编写内容组件。旧的 shortcode 版本保留在 tag `v0.1.0-zola-0.22.1`，仅用于 Zola 0.22.x。
-
 ## 特性
 
 - 亮 / 暗主题切换，带首屏防闪烁与系统主题跟随
@@ -22,7 +18,8 @@
 ## 环境要求
 
 - Zola **0.23.6** 或更高版本（Tera 2）
-- 不建议与 Zola 0.22.x 共用同一份主题代码；0.22.x 请使用 tag `v0.1.0-zola-0.22.1`
+
+> 0.22.x 可尝试使用 tag `v0.1.0-zola-0.22.1` ，但该版本为本项目开发过程中遗弃的旧版实现，并不提供支持。
 
 ## 作为主题使用
 
@@ -67,6 +64,11 @@ theme = "inkmill"
 - 非字符串参数使用花括号：`gl={true}`
 
 需要访问当前页面路径的组件（`card`、`table`、`echarts`）通过 Tera implicit parameter `@page` 自动取得当前页面，调用时不需要手动传 `page`。
+
+具体使用案例见 `content/posts/demo/index.md` 的Demo文章源码，以下为各组件语法详细说明：
+
+<details>
+<summary>点击展开语法详细说明</summary>
 
 ### admonition
 
@@ -188,6 +190,8 @@ a &= b + c
 - 组件会在进入 Markdown 之前把 Markdown 敏感字符编码为 HTML 实体，因此不需要双反斜杠、`\_` 等手动规避
 - 前端使用 `static/js/math.js` 只渲染 `.inkmill-math` 元素；KaTeX auto-render 已移除
 
+</details>
+
 ## 配置项
 
 `[extra]` 中的主要字段：
@@ -214,7 +218,6 @@ a &= b + c
 - 主题 Demo 默认 `base_url = "https://example.com"`，部署 Demo 或正式站点时请改成自己的地址。
 - `static/giallo-*.css` 由 Zola 构建生成，不需要纳入版本控制。
 - Zola 0.23 仍兼容 `config.toml`，也支持 `zola.toml`；本主题不强制重命名配置文件。
-- 当前主题要求 Zola 0.23.6+；旧版 0.22.1 的 shortcode 实现位于 tag `v0.1.0-zola-0.22.1`，两套语法不互通。
 
 ## 目录结构
 
@@ -230,15 +233,6 @@ a &= b + c
 ├── THIRD_PARTY_NOTICES.md
 └── README.md
 ```
-
-## 从 0.22.x 主题升级
-
-- `templates/shortcodes/` 已移除，改为 `templates/components.html`
-- 内容中的 shortcode 调用改为 `inkmill.*` 组件调用
-- `stats`、`timeline` 的 body 改为 YAML
-- 数学公式改为 `inkmill.math`，并移除 KaTeX auto-render
-- ECharts 的 `nth` ID 机制移除，前端按 DOM 顺序绑定图表
-- `theme.toml` 的 `min_version` 提升至 `0.23.6`
 
 ## 致谢
 
