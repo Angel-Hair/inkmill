@@ -1,3 +1,7 @@
+<div align="center">
+<img src="./screenshot.png" alt="inkmill-主题首页预览图" width="900" />
+</div>
+
 # inkmill
 
 一个基于 [Zola](https://www.getzola.org/) 的博客主题，支持亮/暗主题、分类与标签、站内搜索、KaTeX、ECharts、Mermaid 以及多种内容组件。
