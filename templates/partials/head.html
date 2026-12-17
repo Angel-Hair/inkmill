@@ -1,20 +1,27 @@
 <meta charset="UTF-8">
+{%- set giallo_light = get_url(path="/giallo-light.css") -%}
+{%- set giallo_dark = get_url(path="/giallo-dark.css") -%}
+{%- set favicon = config.extra.favicon | default(value="/favicon.svg") -%}
 <script>
-(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.write('<link rel="stylesheet" href="/giallo-'+t+'.css">')})();
+(function(){var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);var u=t==='dark'?{{ giallo_dark | json_encode | safe }}:{{ giallo_light | json_encode | safe }};document.write('<link rel="stylesheet" href="'+u+'">')})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
 {% include "partials/seo.html" %}
 
-<link rel="icon" href="{{ config.extra.favicon | default(value='/favicon.svg') }}">
+{% if favicon is starting_with(pat="http") or favicon is starting_with(pat="//") %}
+<link rel="icon" href="{{ favicon }}">
+{% else %}
+<link rel="icon" href="{{ get_url(path=favicon) }}">
+{% endif %}
 
-<script src="/js/lightbox.js" defer></script>
+<script src="{{ get_url(path='/js/lightbox.js') }}" defer></script>
 
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{{ get_url(path='/style.css') }}">
 
 {% if config.extra.katex_enable | default(value=true) %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="/js/math.js"></script>
+<script defer src="{{ get_url(path='/js/math.js') }}"></script>
 {% endif %}

@@ -33,14 +33,15 @@
         {# Home — profile intro #}
         <div class="intro">
             <div class="avatar">
-                <a href="/posts"><img src="{{ config.extra.avatar | default(value='/images/avatar.svg') }}" alt="avatar"></a>
+                {% set avatar = config.extra.avatar | default(value="/images/avatar.svg") %}
+                <a href="{{ get_url(path='/posts') }}"><img src="{% if avatar is starting_with(pat='http') or avatar is starting_with(pat='//') %}{{ avatar }}{% else %}{{ get_url(path=avatar) }}{% endif %}" alt="avatar"></a>
             </div>
             <div class="nickname">{{ config.author }}</div>
             <div class="description"><p>{{ config.description }}</p></div>
             <div class="links">
                 {% for link in config.extra.social_links %}
-                    {% set is_external = link.url is starting_with(pat="http") %}
-                    <a class="link-item" href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}" {% if is_external %}target="_blank" rel="noopener"{% endif %}>
+                    {% set is_external = link.url is starting_with(pat="http") or link.url is starting_with(pat="//") %}
+                    <a class="link-item" href="{% if is_external %}{{ link.url }}{% else %}{{ get_url(path=link.url) }}{% endif %}" title="{{ link.name }}" aria-label="{{ link.name }}" {% if is_external %}target="_blank" rel="noopener"{% endif %}>
                         {% include "partials/social_icon.html" %}
                     </a>
                 {% endfor %}
@@ -64,7 +65,7 @@
         </ul>
         {% if posts.pages | length > recent_count %}
         <p style="text-align: center; margin-top: 1rem;">
-            <a href="/posts" style="color: var(--post-link);">View all {{ posts.pages | length }} posts →</a>
+            <a href="{{ get_url(path='/posts') }}" style="color: var(--post-link);">View all {{ posts.pages | length }} posts →</a>
         </p>
         {% endif %}
         {% endif %}

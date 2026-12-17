@@ -21,7 +21,7 @@
         // Update Giallo syntax highlighting CSS
         const gialloLink = document.querySelector('link[href*="giallo-"]');
         if (gialloLink) {
-            gialloLink.href = '/giallo-' + theme + '.css';
+            gialloLink.href = gialloLink.href.replace(/giallo-(?:light|dark)\.css/, 'giallo-' + theme + '.css');
         }
 
         // Update Giscus theme

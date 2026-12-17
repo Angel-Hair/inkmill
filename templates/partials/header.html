@@ -1,12 +1,13 @@
 <header>
     <nav class="navbar">
         <div class="container">
-            <div class="header-logo"><a href="/">{{ config.title }}</a></div>
+            <div class="header-logo"><a href="{{ get_url(path='/') }}">{{ config.title }}</a></div>
             <div class="menu">
                 {% for item in config.extra.nav_items %}
+                    {% set item_is_external = item.url is starting_with(pat="http") or item.url is starting_with(pat="//") %}
                     {% set item_url = item.url | trim_end(pat="/") %}
                     {% set current = current_path | default(value="") | trim_end(pat="/") %}
-                    <a class="menu-item {% if current is starting_with(pat=item_url) %}active{% endif %}" href="{{ item.url }}">{{ item.name }}</a>
+                    <a class="menu-item {% if not item_is_external and current is starting_with(pat=item_url) %}active{% endif %}" href="{% if item_is_external %}{{ item.url }}{% else %}{{ get_url(path=item.url) }}{% endif %}">{{ item.name }}</a>
                 {% endfor %}
                 <button class="search-toggle" id="search-toggle" aria-label="Search" title="Search">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -24,7 +25,7 @@
     <nav class="navbar-mobile" id="nav-mobile">
         <div class="navbar-header">
             <div>
-                <a href="/">{{ config.title }}</a>
+                <a href="{{ get_url(path='/') }}">{{ config.title }}</a>
             </div>
             <div style="display:flex;align-items:center;gap:8px">
                 <button class="search-toggle" id="search-toggle-mobile" aria-label="Search" title="Search">
@@ -38,7 +39,8 @@
         </div>
         <div class="menu" id="mobile-menu">
             {% for item in config.extra.nav_items %}
-                <a class="menu-item" href="{{ item.url }}">{{ item.name }}</a>
+                {% set item_is_external = item.url is starting_with(pat="http") or item.url is starting_with(pat="//") %}
+                <a class="menu-item" href="{% if item_is_external %}{{ item.url }}{% else %}{{ get_url(path=item.url) }}{% endif %}">{{ item.name }}</a>
             {% endfor %}
         </div>
     </nav>

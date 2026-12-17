@@ -52,7 +52,7 @@
 {%- if card_left is starting_with(pat="http") -%}
 {%- set img_src = card_left -%}
 {%- else -%}
-{%- set img_src = "/" ~ page.colocated_path ~ "assets/" ~ card_left -%}
+{%- set img_src = get_url(path="/" ~ page.colocated_path ~ "assets/" ~ card_left) -%}
 {%- endif -%}
 {%- endif -%}
 <div class="card"{% if color %} style="--card-accent: {{ color }}; background: color-mix(in srgb, {{ color }} 6%, var(--card-bg))"{% endif %}>
