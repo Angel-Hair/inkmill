@@ -30,3 +30,6 @@ jobs:
 
       - name: Check internal links
         run: zola check --skip-external-links
+
+      - name: Verify subpath build
+        run: zola build --base-url "https://example.com/inkmill" --output-dir "${{ runner.temp }}/inkmill-subpath"
