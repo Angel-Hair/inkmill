@@ -8,9 +8,16 @@
     --font-family-monospace: Consolas, Monaco, Menlo, monospace;
     --font-family-default: var(--font-family-sans);
     color-scheme: light;
+    background-color: #fbfbfb;
+}
+
+body {
+    background-color: #fbfbfb;
 }
 
 main {
+    background-color: var(--color-canvas-default);
+
     /* Syntax highlighting — GitHub light palette for readable code blocks */
     --color-prettylights-syntax-comment: #6e7781;
     --color-prettylights-syntax-constant: #0550ae;
