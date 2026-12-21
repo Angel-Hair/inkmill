@@ -154,6 +154,10 @@ a {
             align-items: center;
             a { color: var(--font-color); font-weight: 600; }
         }
+        .search-toggle,
+        .theme-toggle {
+            margin-left: 0;
+        }
         .menu-toggle {
             display: block; cursor: pointer;
             font-size: .95rem; color: var(--font-secondary); user-select: none;

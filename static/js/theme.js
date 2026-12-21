@@ -10,12 +10,15 @@
         return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
+    function updateThemeToggles(theme) {
+        document.querySelectorAll('.theme-toggle').forEach(function(toggle) {
+            toggle.textContent = theme === 'dark' ? '☾' : '☀';
+        });
+    }
+
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
-        const toggle = document.getElementById('theme-toggle');
-        if (toggle) {
-            toggle.textContent = theme === 'dark' ? '☾' : '☀';
-        }
+        updateThemeToggles(theme);
         localStorage.setItem('theme', theme);
 
         // Update Giallo syntax highlighting CSS
@@ -54,22 +57,24 @@
 
     // Apply on load — head inline script already set it, but ensure toggle sync
     const theme = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
-    const toggle = document.getElementById('theme-toggle');
-    if (toggle) {
-        toggle.textContent = theme === 'dark' ? '☾' : '☀';
-    }
+    updateThemeToggles(theme);
 
     // Toggle on click
-    document.addEventListener('DOMContentLoaded', function() {
-        const toggle = document.getElementById('theme-toggle');
-        if (toggle) {
+    function bindThemeToggles() {
+        document.querySelectorAll('.theme-toggle').forEach(function(toggle) {
             toggle.addEventListener('click', function() {
                 const current = document.documentElement.getAttribute('data-theme');
                 const next = current === 'dark' ? 'light' : 'dark';
                 applyTheme(next);
             });
-        }
-    });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindThemeToggles);
+    } else {
+        bindThemeToggles();
+    }
 
     // Listen for system preference changes
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
