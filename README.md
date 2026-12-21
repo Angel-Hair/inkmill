@@ -17,7 +17,7 @@
 - **组件化 KaTeX**：只渲染 `inkmill.math` 组件，组件内部自动保护公式内容
 - ECharts（含 GL）、Mermaid 图表
 - 图片 Lightbox、文章 TOC 与滚动高亮
-- Giscus 评论（配置 `repo_id` 后启用）
+- Giscus 评论（配置 `repo_id` 后启用，自带 inkmill 风格亮/暗主题）
 - 内容组件：`admonition`、`card`、`stats`、`timeline`、`table`、`echarts`、`mermaid`、`math`
 - 完整 SEO / Open Graph / Twitter Card / JSON-LD 元数据
 
@@ -98,15 +98,18 @@ theme = "inkmill"
 | `nav_items` | 导航项 `{ name, url }` | Posts / Categories / Tags / About |
 | `social_links` | 首页社交链接 `{ name, url, icon }`，icon 支持 `blog` / `category` / `qq` / `github` | GitHub / Zola |
 | `giscus_repo` / `giscus_repo_id` / `giscus_category` / `giscus_category_id` | Giscus 评论配置，`repo_id` 留空不显示评论区 | 留空 |
+| `giscus_theme_light` / `giscus_theme_dark` | Giscus 亮/暗主题。可填 Giscus 内置主题名、以 `/` 开头的站内 CSS 路径或完整 URL | `/giscus/light.css` / `/giscus/dark.css` |
 | `[extra.seo]` | `locale`、`default_image` 与站长验证 token | 见 Demo 配置 |
 
 `theme.toml` 的 `[extra]` 中提供主题默认值，消费方可在自己的配置中覆盖。
 
 开启 Giscus 前需要准备一个**公开**仓库，启用 Discussions、安装 Giscus GitHub App，并填入对应的 repo/category ID。
 
+主题自带 `static/giscus/light.css` 和 `static/giscus/dark.css` 两套自定义主题，首次加载会按页面当前主题选择，切换亮/暗主题时通过 postMessage 同步。自定义主题 CSS 由 Giscus 的跨域 iframe 加载，所以会以绝对 URL 形式输出；GitHub Pages 默认返回 `Access-Control-Allow-Origin: *`，可直接使用。
+
 ## 注意
 
-- 站点未设置 `default_language` 时，Zola 生成 `search_index.en.js`，模板 `templates/base.html` 当前按这个文件名引入；如修改默认语言，需要同步调整模板或在站点侧覆盖 `base.html`。
+- 搜索索引按当前语言输出为 `search_index.<lang>.js`（由 `default_language` 决定），模板通过 `lang` 自动引入；站点需要按内容语言设置 `default_language`。使用 `fuse_javascript` 时无需额外词干文件；中文/日文的 Elasticlunr 分词需要自行编译带 `indexing-zh` / `indexing-ja` 特性的 Zola。
 - 主题 Demo 默认 `base_url = "https://example.com"`；模板支持带路径的 `base_url`，可用于 GitHub Pages 项目页等子路径部署。
 - `static/giallo-*.css` 由 Zola 构建生成，不需要纳入版本控制。
 - Zola 0.23 仍兼容 `config.toml`，也支持 `zola.toml`；本主题不强制重命名配置文件。

@@ -1,0 +1,43 @@
+{# Giscus comments. Only included when config.extra.giscus_repo_id is set. #}
+{%- set giscus_light = config.extra.giscus_theme_light | default(value="/giscus/light.css") -%}
+{%- set giscus_dark = config.extra.giscus_theme_dark | default(value="/giscus/dark.css") -%}
+{%- if giscus_light is starting_with(pat="/") -%}
+    {%- set giscus_light = get_url(path=giscus_light) -%}
+{%- endif -%}
+{%- if giscus_dark is starting_with(pat="/") -%}
+    {%- set giscus_dark = get_url(path=giscus_dark) -%}
+{%- endif -%}
+<div class="giscus-container"
+     data-repo="{{ config.extra.giscus_repo }}"
+     data-repo-id="{{ config.extra.giscus_repo_id }}"
+     data-category="{{ config.extra.giscus_category }}"
+     data-category-id="{{ config.extra.giscus_category_id }}"
+     data-giscus-theme-light="{{ giscus_light }}"
+     data-giscus-theme-dark="{{ giscus_dark }}">
+</div>
+<script>
+(function () {
+    var container = document.querySelector('.giscus-container');
+    if (!container || !container.dataset.repoId) return;
+
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var theme = isDark ? container.dataset.giscusThemeDark : container.dataset.giscusThemeLight;
+
+    var script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.setAttribute('data-repo', container.dataset.repo);
+    script.setAttribute('data-repo-id', container.dataset.repoId);
+    script.setAttribute('data-category', container.dataset.category);
+    script.setAttribute('data-category-id', container.dataset.categoryId);
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'bottom');
+    script.setAttribute('data-theme', theme || (isDark ? 'dark' : 'light'));
+    script.setAttribute('data-lang', 'zh-CN');
+    container.appendChild(script);
+})();
+</script>

@@ -16,6 +16,25 @@
         });
     }
 
+    function getGiscusTheme(theme) {
+        const container = document.querySelector('.giscus-container');
+        if (!container) {
+            return theme === 'dark' ? 'dark' : 'light';
+        }
+        return theme === 'dark'
+            ? (container.dataset.giscusThemeDark || 'dark')
+            : (container.dataset.giscusThemeLight || 'light');
+    }
+
+    function syncGiscusTheme(theme) {
+        const giscusFrame = document.querySelector('iframe.giscus-frame');
+        if (!giscusFrame || !giscusFrame.contentWindow) return;
+        giscusFrame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: getGiscusTheme(theme) } } },
+            'https://giscus.app'
+        );
+    }
+
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         updateThemeToggles(theme);
@@ -27,15 +46,8 @@
             gialloLink.href = gialloLink.href.replace(/giallo-(?:light|dark)\.css/, 'giallo-' + theme + '.css');
         }
 
-        // Update Giscus theme
-        const giscusFrame = document.querySelector('iframe.giscus-frame');
-        if (giscusFrame) {
-            const giscusTheme = theme === 'dark' ? 'dark' : 'light';
-            giscusFrame.contentWindow.postMessage(
-                { giscus: { setConfig: { theme: giscusTheme } } },
-                'https://giscus.app'
-            );
-        }
+        // Update Giscus theme (custom URL when configured)
+        syncGiscusTheme(theme);
 
         // Update ECharts theme (v6 setTheme API)
         if (window.__echartsInstances && window.__echartsInstances.length) {
@@ -75,6 +87,15 @@
     } else {
         bindThemeToggles();
     }
+
+    // Re-sync after the Giscus iframe appears in case the theme was toggled before it loaded.
+    document.addEventListener('load', function(event) {
+        const target = event.target;
+        if (target && target.classList && target.classList.contains('giscus-frame')) {
+            const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
+            syncGiscusTheme(current);
+        }
+    }, true);
 
     // Listen for system preference changes
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {

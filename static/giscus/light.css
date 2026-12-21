@@ -1,0 +1,115 @@
+/*! inkmill Giscus light theme
+ * Adapted from Giscus' built-in light theme (MIT License, Copyright (c) 2018 GitHub Inc.)
+ * and GitHub Primer primitives. See THIRD_PARTY_NOTICES.md.
+ */
+
+:host, html {
+    --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-family-monospace: Consolas, Monaco, Menlo, monospace;
+    --font-family-default: var(--font-family-sans);
+    color-scheme: light;
+}
+
+main {
+    /* Syntax highlighting — GitHub light palette for readable code blocks */
+    --color-prettylights-syntax-comment: #6e7781;
+    --color-prettylights-syntax-constant: #0550ae;
+    --color-prettylights-syntax-entity: #8250df;
+    --color-prettylights-syntax-storage-modifier-import: #24292f;
+    --color-prettylights-syntax-entity-tag: #116329;
+    --color-prettylights-syntax-keyword: #cf222e;
+    --color-prettylights-syntax-string: #0a3069;
+    --color-prettylights-syntax-variable: #953800;
+    --color-prettylights-syntax-brackethighlighter-unmatched: #82071e;
+    --color-prettylights-syntax-invalid-illegal-text: #f6f8fa;
+    --color-prettylights-syntax-invalid-illegal-bg: #82071e;
+    --color-prettylights-syntax-carriage-return-text: #f6f8fa;
+    --color-prettylights-syntax-carriage-return-bg: #cf222e;
+    --color-prettylights-syntax-string-regexp: #116329;
+    --color-prettylights-syntax-markup-list: #3b2300;
+    --color-prettylights-syntax-markup-heading: #0550ae;
+    --color-prettylights-syntax-markup-italic: #24292f;
+    --color-prettylights-syntax-markup-bold: #24292f;
+    --color-prettylights-syntax-markup-deleted-text: #82071e;
+    --color-prettylights-syntax-markup-deleted-bg: #ffebe9;
+    --color-prettylights-syntax-markup-inserted-text: #116329;
+    --color-prettylights-syntax-markup-inserted-bg: #dafbe1;
+    --color-prettylights-syntax-markup-changed-text: #953800;
+    --color-prettylights-syntax-markup-changed-bg: #ffd8b5;
+    --color-prettylights-syntax-markup-ignored-text: #eaeef2;
+    --color-prettylights-syntax-markup-ignored-bg: #0550ae;
+    --color-prettylights-syntax-meta-diff-range: #8250df;
+    --color-prettylights-syntax-brackethighlighter-angle: #57606a;
+    --color-prettylights-syntax-sublimelinter-gutter-mark: #8c959f;
+    --color-prettylights-syntax-constant-other-reference-link: #0a3069;
+
+    /* Buttons */
+    --color-btn-text: #5c3a1e;
+    --color-btn-bg: #faf6f0;
+    --color-btn-border: #d4c5a9;
+    --color-btn-shadow: 0 1px 0 #8b69141a;
+    --color-btn-inset-shadow: inset 0 1px 0 #ffffff80;
+    --color-btn-hover-bg: #f5efe6;
+    --color-btn-hover-border: #8b6914;
+    --color-btn-active-bg: #f0e8d5;
+    --color-btn-active-border: #8b6914;
+    --color-btn-selected-bg: #efe4cc;
+    --color-btn-primary-text: #fffdf7;
+    --color-btn-primary-bg: #8b6914;
+    --color-btn-primary-border: #8b6914;
+    --color-btn-primary-shadow: 0 1px 0 #6f5410;
+    --color-btn-primary-inset-shadow: inset 0 1px 0 #ffffff33;
+    --color-btn-primary-hover-bg: #a67c20;
+    --color-btn-primary-hover-border: #a67c20;
+    --color-btn-primary-selected-bg: #76590f;
+    --color-btn-primary-selected-shadow: inset 0 1px 0 #4f3b0a33;
+    --color-btn-primary-disabled-text: #fbfbfbcc;
+    --color-btn-primary-disabled-bg: #cbb98f;
+    --color-btn-primary-disabled-border: #d4c5a9;
+    --color-action-list-item-default-hover-bg: #8b69141a;
+    --color-segmented-control-bg: #f5f0e3;
+    --color-segmented-control-button-bg: #fbfbfb;
+    --color-segmented-control-button-selected-border: #d4c5a9;
+
+    /* Canvas, text and borders */
+    --color-fg-default: #161209;
+    --color-fg-muted: #8b7355;
+    --color-fg-subtle: #a9a9b3;
+    --color-canvas-default: #fbfbfb;
+    --color-canvas-overlay: #ffffff;
+    --color-canvas-inset: #f8f5ec;
+    --color-canvas-subtle: #f5f0e3;
+    --color-border-default: #e8e8e8;
+    --color-border-muted: #f0e9dc;
+    --color-neutral-muted: #8b69141a;
+
+    /* Accent and status colors — follow inkmill's parchment palette */
+    --color-accent-fg: #8b6914;
+    --color-accent-emphasis: #8b6914;
+    --color-accent-muted: #8b691466;
+    --color-accent-subtle: #f7f2e3;
+    --color-success-fg: #4f7a55;
+    --color-attention-fg: #b8923a;
+    --color-attention-muted: #b8923a66;
+    --color-attention-subtle: #f9f2e0;
+    --color-danger-fg: #c46a54;
+    --color-danger-muted: #c46a5466;
+    --color-danger-subtle: #f9e9e4;
+    --color-primer-shadow-inset: inset 0 1px 0 #e8e8e833;
+    --color-scale-gray-1: #f5f0e3;
+    --color-scale-blue-1: #f7f2e3;
+    --color-social-reaction-bg-hover: var(--color-scale-gray-1);
+    --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-1);
+}
+
+main .pagination-loader-container {
+    background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line.svg");
+}
+
+main .gsc-loading-image {
+    background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
+}
+
+main .gsc-homepage-bg {
+    background-color: var(--color-canvas-default);
+}

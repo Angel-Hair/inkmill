@@ -32,6 +32,8 @@ giscus_repo = "owner/repo"
 giscus_repo_id = ""
 giscus_category = "General"
 giscus_category_id = ""
+giscus_theme_light = "/giscus/light.css"
+giscus_theme_dark = "/giscus/dark.css"
 
 [extra.seo]
 locale = "zh_CN"

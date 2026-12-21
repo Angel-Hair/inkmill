@@ -4,6 +4,7 @@ base_url = "https://example.com"
 title = "inkmill Demo"
 description = "A clean Zola blog theme with light/dark mode and rich Tera content components."
 author = "Demo Author"
+default_language = "zh"
 
 # ── Build ─────────────────────────────────────────
 compile_sass = true        # 编译 sass → style.css
@@ -71,6 +72,8 @@ giscus_repo = "owner/repo"
 giscus_repo_id = ""
 giscus_category = "General"
 giscus_category_id = ""
+giscus_theme_light = "/giscus/light.css"
+giscus_theme_dark = "/giscus/dark.css"
 
 # ── SEO / 分享元数据 ──────────────────────────────
 [extra.seo]

@@ -16,7 +16,7 @@
 
     {% include "partials/search.html" %}
 
-    <script src="{{ get_url(path='/search_index.en.js') }}" defer></script>
+    <script src="{{ get_url(path='search_index.' ~ lang ~ '.js') }}" defer></script>
     <script src="{{ get_url(path='/js/search.js') }}" defer></script>
     <script src="{{ get_url(path='/js/theme.js') }}"></script>
 </body>
